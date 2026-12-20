@@ -3,7 +3,13 @@ import os
 
 def render_pdf_pages_to_images(pdf_path, output_dir, prefix):
     try:
+        os.makedirs(output_dir, exist_ok=True)
+        for name in os.listdir(output_dir):
+            if name.startswith(f"{prefix}_page_") and name.endswith(".png"):
+                os.remove(os.path.join(output_dir, name))
+
         doc = fitz.open(pdf_path)
+        print(f"{pdf_path}: {len(doc)} pages")
         for i in range(len(doc)):
             page = doc.load_page(i)
             # Check if page has text. If it doesn't, it's mostly an image.
@@ -17,10 +23,5 @@ def render_pdf_pages_to_images(pdf_path, output_dir, prefix):
         print(f"Error processing {pdf_path}: {e}")
 
 if __name__ == "__main__":
-    if not os.path.exists("webapp/assets/img/gents"):
-        os.makedirs("webapp/assets/img/gents")
-    if not os.path.exists("webapp/assets/img/ladies"):
-        os.makedirs("webapp/assets/img/ladies")
-        
-    render_pdf_pages_to_images("pearl broucher Gents menu 01.pdf", "webapp/assets/img/gents", "gents")
-    render_pdf_pages_to_images("pearl broucher Ladies menu.pdf", "webapp/assets/img/ladies", "ladies")
+    render_pdf_pages_to_images("pearl broucher Gents menu -02.pdf", "webapp/assets/img/gents", "gents")
+    render_pdf_pages_to_images("Pearl broucher Ladies menu ---.pdf", "webapp/assets/img/ladies", "ladies")

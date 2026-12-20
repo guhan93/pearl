@@ -14,5 +14,5 @@ def parse_pdf(file_path, out_file):
 
 if __name__ == "__main__":
     with open("services_output.txt", "w", encoding="utf-8") as f:
-        parse_pdf("pearl broucher Gents menu 01.pdf", f)
-        parse_pdf("pearl broucher Ladies menu.pdf", f)
+        parse_pdf("pearl broucher Gents menu -02.pdf", f)
+        parse_pdf("Pearl broucher Ladies menu ---.pdf", f)

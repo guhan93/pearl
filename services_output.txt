@@ -1,8 +1,11 @@
 
---- Parsing pearl broucher Gents menu 01.pdf ---
+--- Parsing pearl broucher Gents menu -02.pdf ---
 
 Page 1:
-[Image/No Text]
+Creating 
+that create a
+Niche Look
+Styles
 
 Page 2:
 [Image/No Text]
@@ -13,91 +16,102 @@ Hair Styles
 Shave
 Beard Basic Trim
 Beard Design
-Boys Haircut 
-Basic Haircut with Design (Boys)
-Basic Haircut (Gents)
+Boys Haircut (Upto 5 Years)
+Basic Haircut (Boys & Gents)
 Advance Haircut (with Pictures)
+Head Shave
 Faded Sytlish Cuts
-170/-
+200/-
 250/-
 300/-
-350/-
-370/-
-380/-
+359/-
+400/-
+450/-
 550/-
-600/-
+550/-
 Mustache 
 Beard (French)
 Beard (Full)
 Streaks
 Ammonia Free 
 Fashion Color
-180/-
-300/-
-600/-
+200/-
 350/-
-1150/-
-1500/-
+650/-
+450/-
+1000/-
+1 600/-
+Organic
+Basic 
+250/-
+400/-
+700/-
+500/-
+1200/-
+-
 
 Page 4:
 [Image/No Text]
 
 Page 5:
-Facials
 Face
 Face & Neck 
+Full Hand Bleach
+Half Leg Bleach
 Feet Bleach
 Dtan Feet
-Dtan Face
-Bleach
- 650/-
-800/-
- 600/-
- 500/-
-550/-
 Dtan Face & Neck
 Dtan Full Hand 
+Dtan Face
+Bleach
+ 750/-
+ 950/-
+ 900/-
+ 1000/-
+ 600/-
+ 500/-
  700/-
- 800/-
-Basic Rejuvinating 
-Young & Radiance
-Insta Glow Facial  (Basic)
-Advance Sensitive Skin Facial
-De-Tan Facial
-Advance Fruit [ Vitamin-c ] 
-1950/-
- 2650/-
- 2850/-
- 2950/-
- 2950/-
- 2900/-
+ 900/-
+ 650/-
+Clean Up Premium
+Clean Ups
+ 1400/-
+Dtan Premium 
+ 1200/-
 
 Page 6:
 [Image/No Text]
 
 Page 7:
-Facials
-Skin Polishing Gold
-Facial for Matured Skin
-Skin Lightening - Advance
-Nano Hydra Advance
-Hydra Facial
-(For Instant Glow & hydration)
-4000/-
- 4000/-
- 4000/-
- 4500/-
- 8000/-
+Rejuvenating Facial
+Insta Glow (Basic)
+Advance Sensitive Skin 
+De-Tan Facial
 Acne Facial for Oily Skin
+Facials
+2200/-
+ 2650/-
+ 2850/-
+ 3000/-
+ 3000/-
+ 3150/-
+Advance Fruit [ Vitamin-C ] 
  3000/-
 Pigment Perfect
-  3000/-
-Anit-Ageing 
- 3000/-
-Premium Fruit Facial 
+  3200/-
+Premium Fruit  
  3600/-
 Dipigmentation and Brightening
- 3800/-
+ 3900/-
+Anti-Ageing 
+ 4000/-
+Skin rming and lifting
+4250/-
+Skin Lightening - Advance
+ 4350/-
+Skin Polishing Gold
+4500/-
+Young & Radiance (Only Youngster)
 
 Page 8:
 [Image/No Text]
@@ -109,44 +123,57 @@ Anti Dandruff Spa
 Hair Spa
 Spa for Coloured Hair
 Fiber Strong Spa
- 1200/-
-1300/-
-1300/-
- 1400/-
-1300/-
-Clean Up Premium
-Clean Ups
  1300/-
+1400/-
+1400/-
+ 1500/-
+1400/-
+Skin Polishing Gold
+Facial for Matured Skin
+Skin Lightening - Advance
+Nano Hydra Advance
+Hydra Facial
+(For Instant Glow & hydration)
+4000/-
+ 4000/-
+ 4000/-
+ 4600/-
+ 8000/-
+ 6000/-
+Hydra Premium Facial
 
 Page 10:
 [Image/No Text]
 
 Page 11:
 Manicures
-Russian Manicure (Dry Mani)
 Premium Manicure
 Detan Hand Spa
 Luxurious Crystal Spa Manicure
- 750/-
 1050/-
  1150/-
- 2200/-
+ 2300/-
 Pedicures
 Premium Pedicure
 Detan Foot Spa
+ 1250/-
+ 1350/-
+Brightening Manicure
+ 1300/-
+Premium Chocolate Hand Spa
+ 1450/-
+Coffee Manicure
+ 1250/-
+Coffee Pedicure
+ 1400/-
 Brightening Pedicure
 Luxurious Crystal Spa Pedicure
 Premium Chocolate Foot Spa
- 1250/-
- 1350/-
  1450/-
- 1450/-
- 2200/-
-Brightening Manicure
- 1300/-
-Premium Chocolate Foot Spa
- 1450/-
-Premium Chocolate Hands Spa
+ 1450-
+ 2300/-
+(Combo Crystal Spa   4300/-)
+(Cut & File Hand   300/-  Feet   500/-)
 
 Page 12:
 [Image/No Text]
@@ -154,37 +181,30 @@ Page 12:
 Page 13:
 Massage
 Blended Oils Bliss
- 1200/-
-(inclusive of neck, shoulder)
-with Wash & Dry 
-Advance Oil 
 (inclusive of neck, shoulder, back & hand)
-with Wash & Dry 
+with Wash & Blast Dry 
 Blended Oil 
- 1500/-
+ 1400/-
 
 Page 14:
 [Image/No Text]
 
 Page 15:
-(Body Massages are included)
 Body Massage
-Relaxing Body Massage 
-Hot Stone Body massage 
 Relaxing Foot & Leg Massage (30 min)
 Relaxing Neck & Back Massage (30 min)
- 2400/-
+ 1000/-
+ 1000/-
+(Body Massages are included)
+Relaxing Body Massage
+Hot Stone Body Massage 
+ 2500/-
  2800/-
- 850/-
- 850/-
 
 Page 16:
-Creating 
-that create a
-Niche Look
-Styles
+[Image/No Text]
 
---- Parsing pearl broucher Ladies menu.pdf ---
+--- Parsing Pearl broucher Ladies menu ---.pdf ---
 
 Page 1:
 [Image/No Text]
@@ -197,14 +217,14 @@ Eyebrow
 Upperlip
 Chin
 Forehead
-Sides (Wax)
+Sides Threading
 Full Face
 Threading
+ 150/-
  100/-
- 80/-
- 80/-
- 80/-
-500/-
+ 100/-
+ 100/-
+350/-
 750/-
 
 Page 4:
@@ -212,7 +232,7 @@ Page 4:
 
 Page 5:
 Face
-Face & Neck (Blouse Line)
+Face & Neck 
 Full Hand Bleach
 Half Leg Bleach
 Feet Bleach
@@ -221,52 +241,56 @@ Dtan Face & Neck
 Dtan Full Hand 
 Dtan Face
 Bleach
- 650/-
- 900/-
- 800/-
- 900/-
+ 750/-
+ 950/-
+900/-
+1000/-
  600/-
  500/-
  700/-
- 850/-
- 550/-
+ 900/-
+ 650/-
 Clean Up Premium
 Clean Ups
- 1300/-
+ 1400/-
+Neck (Blouse Line)
+ 500/-
+Dtan Premium 
+ 1200/-
 
 Page 6:
 [Image/No Text]
 
 Page 7:
-Basic Rejuvinating 
-Young & Radiance
+Rejuvenating Facial
+Young & Radiance (Only Youngster)
 Insta Glow (Basic)
 Advance Sensitive Skin 
 De-Tan Facial
 Acne Facial for Oily Skin
 Facials
-1950/-
+2200/-
  2650/-
  2850/-
- 2950/-
- 2950/-
  3000/-
-Advance Fruit [ Vitamin-c ] 
- 2900/-
+ 3000/-
+ 3150/-
+Advance Fruit [ Vitamin-C ] 
+ 3000/-
 Pigment Perfect
-  3000/-
-Anit-Ageing 
- 3000/-
+  3200/-
 Premium Fruit  
  3600/-
 Dipigmentation and Brightening
- 3800/-
-Skin Polishing Gold
-Facial for Matured Skin
+ 3900/-
+Anti-Ageing 
+ 4000/-
+Skin rming and lifting
+4250/-
 Skin Lightening - Advance
-4000/-
- 4000/-
- 4000/-
+ 4350/-
+Skin Polishing Gold
+4500/-
 
 Page 8:
 [Image/No Text]
@@ -289,11 +313,13 @@ Baby Botox (Thread)
 2500/-
 2000/-
 500/- 
- 4500/-
-Nano Hydra Advance
- 8000/-
+ 4600/-
 Hydra Facial
 (For Instant Glow & hydration)
+ 6000/-
+Hydra Premium Facial 
+Nano Hydra Advance
+ 8000/-
 
 Page 10:
 [Image/No Text]
@@ -309,37 +335,43 @@ Wolf Cut
 Front Bang’s
 French Bang’s
 Creative or Style Change
-Shampoo & Conditioning
-Blow Styling (U Shape)
-Blow Styling (Layer)
+Shampoo & Conditioning (Blast Dry)
+U Shape For Freezy Hair 
 600/-
-750/-
+900/-
 850/-
-1600/-
-1800/-
+1700/-
+2000/-
 2000/-
 1000/-
-300/-
-2100/-
-600/-
-850/-
+350/-
+2200/-
+750/-
 Med
-Long
- 
-850/-
-1900/-
-2100/-
-2400/-
+Long 
+2000/-
+2200/-
+2500/-
+Hair Wash & Blow Style
+Curly
+950/-
+950/-
+2200/-
+2200/-
+2500/-
+1000/-
+1200/-
+Blow Styling (Layer)
 1200/-
 1000/-
+1300/-
 
 Page 12:
 [Image/No Text]
 
 Page 13:
-Root Touch (1/2")
+Root Touch (Half Inch)
 Root Touch (1" to 2")
-Root Touch
 Global Full Hair Coloring
 Fashion Color
 Hair Coling
@@ -354,26 +386,27 @@ Fiber Strong Spa
 Shea Butter 
  
 (For dry/Frizzy & Damage Hair)
- 1800/-
- 2000/-
- 2000/-
- 2200/-
- 2000/-
- 2500/-
- 3000/-
-Streaks
  1900/-
+ 2000/-
+ 2000/-
  2300/-
+ 2200/-
+ 2600/-
+ 3250/-
+Streaks
+ 2000/-
  2300/-
- 3500/-
- 8000/-  to 10,000/-
+ 3700/-
+ 8000/-  
 Basic 
- 400/-
+ 500/-
  2200/-
  2500/-
- 2800/-
- 4000/-
+ 4200/-
 (Highlight Global)
+(upto   12,000/-)
+Botoplex
+ 4000/-
 
 Page 14:
 [Image/No Text]
@@ -395,13 +428,13 @@ Shoulder Length
 7000/-
 - -Straightening 
 Medium to Long
- 8000/-  
+ 9000/-  
 Botoliss is a process Which 
 Smooths the Hair Cuticle to
 Make Hair Shinner, Straightener,
 It reduce the Frizziness.
 Botoliss
- 9,000/-
+ 11,000/-
 (onwards)
 imping
  1200/- (M)
@@ -416,19 +449,18 @@ Biowax
 Brazilian
 Normal
 Under Arms
-200/-
-300/-
-300/-
+250/-
+350/-
 Three Forth Hand Wax
-490/-
-650/-
+550/-
+700/-
 -
 Full Hand Wax
-600/-
-800/-
+700/-
+850/-
 -
 Half Leg Wax
-690/-
+750/-
 900/-
 -
 Three Forth Leg Wax
@@ -438,13 +470,17 @@ Three Forth Leg Wax
 Upper Lip
 -
 230/-
-230/-
 Chin & Neck 
 -
    -
+   -
+   -
+   -
 400/-
+Side (Wax)
 Full Face 
     -
+   -
    -
 900/-
 Front Stomach 
@@ -454,72 +490,87 @@ Front Stomach
 Bikini Wax
    -
    -
-2500/-
+2700/-
 Full Leg Wax
 1000/-
-1400/-
+1500/-
 -
 Full Body Wax
-2700/-
-3500/-
+3000/-
+4000/-
 -
 Back Body
 850/-
-1400/-
+1300/-
 -
 Chin
 -
-230/-
-230/-
+250/-
+600/-
+(Full Face Extra Growth    1200/-)
+800/-
 
 Page 18:
 [Image/No Text]
 
 Page 19:
-Manicures
 Russian Manicure (Dry Mani)
+ 750/-
+Manicures
 Premium Manicure
 Detan Hand Spa
 Luxurious Crystal Spa Manicure
- 750/-
 1050/-
  1150/-
- 2200/-
+ 2300/-
 Pedicures
 Premium Pedicure
 Detan Foot Spa
-Brightening Pedicure
-Luxurious Crystal Spa Pedicure
-Premium Chocolate Foot Spa
  1250/-
  1350/-
- 1450/-
- 1450/-
- 2200/-
 Brightening Manicure
  1300/-
 Premium Chocolate Hand Spa
  1450/-
+Coffee Manicure
+ 1250/-
+Coffee Pedicure
+ 1400/-
+Brightening Pedicure
+Luxurious Crystal Spa Pedicure
+Premium Chocolate Foot Spa
+ 1450/-
+ 1450-
+ 2300/-
+(Combo Crystal Spa   4300/-)
 
 Page 20:
 [Image/No Text]
 
 Page 21:
-Gel Polish Plain
-Cat Eye
+Cat Eye + Design
 Acrylic Gel Nail Extension Fixing
 Gel Removal (Both Hands)
 Soft Gel Extension
 Nails
-1000/-
-1200/-
+1200/- to 1500/-
 3000/-
 500/-
 2200/-
-600/-
-650/-
+700/-
+850/-
 (Ouside Pearl)
 (Ext)
+Hand Gel Polish (Dry Manicure)
+850/- 
+Feet Gel Polish (Dry Pedicure)
+850/- 
+Soft Tips
+2200/-
+Gel Polish (After Pedi/Mani) 
+550/-
+200/-
+French Tips
 
 Page 22:
 [Image/No Text]
@@ -529,7 +580,7 @@ Massage
 Blended Oils Bliss
  1500/-
 (inclusive of neck, shoulder, back & hand)
-with Wash & Dry 
+with Wash & Blast Dry 
 (Body Massages are included)
 Blended Oil 
 Body Massage
@@ -538,11 +589,11 @@ Hot Stone Body massage
 Body Polishing 
 Relaxing Foot & Leg Massage (30 min)
 Relaxing Neck & Back Massage (30 min)
- 2400/-
- 2800/-
- 3400/-
- 850/-
- 850/-
+ 2500/-
+ 3000/-
+ 3600/-
+ 1000/-
+ 1000/-
 
 Page 24:
 Pearl

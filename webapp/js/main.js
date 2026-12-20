@@ -23,13 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Hover grow on interactive elements (delegated for dynamic/hidden elements)
     document.addEventListener('mouseover', e => {
-        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close');
+        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], input[type="text"], input[type="tel"], input[type="date"], textarea, select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close, .service-add-btn, .drawer-step-pill, .quick-date-btn, .edit-services-link, .chip-remove, .search-clear-btn');
         if (target) {
             ring.classList.add('hover');
         }
     });
     document.addEventListener('mouseout', e => {
-        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close');
+        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], input[type="text"], input[type="tel"], input[type="date"], textarea, select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close, .service-add-btn, .drawer-step-pill, .quick-date-btn, .edit-services-link, .chip-remove, .search-clear-btn');
         if (target) {
             ring.classList.remove('hover');
         }
@@ -128,14 +128,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!tab) return;
         const p = tab.closest('.service-category');
         if (!p) return;
-        const imgAttr = tab.dataset.img;
-        const match = imgAttr.match(/(gents|ladies)_page_(\d+)\.png/);
-        if (match) {
-            const gender = match[1];
-            const pageNum = match[2];
+        const gender = p.id === 'men-services' ? 'gents' : 'ladies';
+        let pageNum = tab.dataset.brochurePage;
+        if (!pageNum && tab.dataset.img) {
+            const match = tab.dataset.img.match(/(gents|ladies)_page_(\d+)\.png/);
+            if (match) pageNum = match[2];
+        }
+        if (pageNum) {
             const label = gender === 'gents' ? 'Gentlemen' : 'Ladies';
-            
-            // Update the launch brochure button text dynamically to highlight synchronization
             const launchBtn = document.getElementById('launch-brochure-btn');
             if (launchBtn) {
                 launchBtn.innerHTML = `📖 View Printed Brochure (Page ${pageNum} of ${label})`;
@@ -186,11 +186,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Initialize brochure tab alerts on page load
-    const initialActiveSubTabs = document.querySelectorAll('.service-category .sub-tab.active');
-    initialActiveSubTabs.forEach(tab => {
-        updateTabBrochureSyncText(tab);
-    });
+    // Initialize brochure tab alert on page load for the active category only
+    const initialActiveMainCat = document.querySelector('.service-category.active');
+    const initialActiveSubTab = initialActiveMainCat ? initialActiveMainCat.querySelector('.sub-tab.active') : null;
+    if (initialActiveSubTab) {
+        updateTabBrochureSyncText(initialActiveSubTab);
+    }
 
     // ===== SWIPER =====
     new Swiper('.portfolio-swiper', {
@@ -212,33 +213,231 @@ document.addEventListener('DOMContentLoaded', () => {
     const drawerOverlay = document.getElementById('drawer-overlay');
 
     if (bookingDrawer) {
+        let currentStep = 1;
+        let toastTimer = null;
+
+        const panelServices = document.getElementById('booking-panel-services');
+        const panelDetails = document.getElementById('booking-panel-details');
+        const stepPills = bookingDrawer.querySelectorAll('.drawer-step-pill');
+        const nextStepBtn = document.getElementById('booking-next-btn');
+        const backStepBtn = document.getElementById('booking-back-btn');
+        const confirmBtn = document.getElementById('confirm-booking-btn');
+        const editServicesBtn = document.getElementById('edit-services-btn');
+        const errorBox = document.getElementById('booking-error');
+        const searchInput = document.getElementById('booking-service-search');
+        const searchClearBtn = document.getElementById('booking-search-clear');
+        const noResultsEl = document.getElementById('booking-no-results');
+        const navReserveBtn = document.getElementById('nav-reserve-btn');
+        const footerChips = document.getElementById('booking-selected-chips');
+        const reviewChips = document.getElementById('booking-review-chips');
+        const totalLabelEl = document.getElementById('booking-total-label');
+        const slotHintEl = document.getElementById('booking-slot-hint');
+        const bookingToast = document.getElementById('booking-toast');
+        const toastText = document.getElementById('booking-toast-text');
+        const toastViewBtn = document.getElementById('booking-toast-view');
+
+        const genderTabs = bookingDrawer.querySelectorAll('.booking-gender-tabs .gender-tab');
+        const bookingLists = bookingDrawer.querySelectorAll('.booking-services-list');
+        const bookingCheckboxes = Array.from(bookingDrawer.querySelectorAll('.booking-services-list input[type="checkbox"]'));
+        const dateInput = document.getElementById('booking-date');
+        const timeSelect = document.getElementById('booking-time');
+        const quickDateBtns = bookingDrawer.querySelectorAll('.quick-date-btn');
+
+        // Helper: local YYYY-MM-DD formatting (avoids UTC offset bugs)
+        const formatLocalYMD = (d) => {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        };
+
+        const parseLocalYMD = (str) => {
+            if (!str) return null;
+            const parts = str.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        };
+
+        const showError = (msg, inputEl) => {
+            if (errorBox) {
+                errorBox.textContent = msg;
+                errorBox.style.display = 'block';
+            }
+            if (inputEl) {
+                inputEl.classList.add('input-invalid');
+                inputEl.focus();
+            }
+        };
+
+        const clearError = () => {
+            if (errorBox) {
+                errorBox.textContent = '';
+                errorBox.style.display = 'none';
+            }
+            bookingDrawer.querySelectorAll('.input-invalid').forEach(el => el.classList.remove('input-invalid'));
+        };
+
+        const showToast = (message) => {
+            if (!bookingToast) return;
+            if (toastText) toastText.textContent = message;
+            bookingToast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => bookingToast.classList.remove('show'), 3200);
+        };
+
+        const goToStep = (step) => {
+            currentStep = step;
+            clearError();
+
+            if (step === 1) {
+                if (panelServices) panelServices.classList.add('active');
+                if (panelDetails) panelDetails.classList.remove('active');
+                if (nextStepBtn) nextStepBtn.style.display = 'block';
+                if (backStepBtn) backStepBtn.style.display = 'none';
+                if (confirmBtn) confirmBtn.style.display = 'none';
+                if (footerChips) footerChips.style.display = '';
+            } else {
+                if (panelServices) panelServices.classList.remove('active');
+                if (panelDetails) panelDetails.classList.add('active');
+                if (nextStepBtn) nextStepBtn.style.display = 'none';
+                if (backStepBtn) backStepBtn.style.display = 'inline-flex';
+                if (confirmBtn) confirmBtn.style.display = 'block';
+                if (footerChips) footerChips.style.display = 'none';
+                updateTimeSlots();
+            }
+
+            stepPills.forEach(pill => {
+                pill.classList.toggle('active', parseInt(pill.dataset.step, 10) === step);
+            });
+        };
+
         const openDrawer = () => {
             bookingDrawer.classList.add('active');
             renderBookingFilters();
+            updateBookingSummary();
+            goToStep(currentStep);
         };
-        const closeDrawer = () => bookingDrawer.classList.remove('active');
+        const closeDrawer = () => {
+            bookingDrawer.classList.remove('active');
+            clearError();
+        };
 
         bookingTriggers.forEach(btn => btn.addEventListener('click', openDrawer));
         if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
         if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
-
-        // Restrict date input to today and future dates only and pre-fill today's date
-        const dateInputInit = document.getElementById('booking-date');
-        if (dateInputInit) {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const formattedDate = `${year}-${month}-${day}`;
-            dateInputInit.min = formattedDate;
-            dateInputInit.value = formattedDate;
+        if (toastViewBtn) {
+            toastViewBtn.addEventListener('click', () => {
+                if (bookingToast) bookingToast.classList.remove('show');
+                currentStep = 1;
+                openDrawer();
+            });
         }
 
-        // Category Tab Toggle inside Booking Drawer
-        const genderTabs = bookingDrawer.querySelectorAll('.booking-gender-tabs .gender-tab');
-        const bookingLists = bookingDrawer.querySelectorAll('.booking-services-list');
-        const bookingCheckboxes = bookingDrawer.querySelectorAll('.booking-services-list input[type="checkbox"]');
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && bookingDrawer.classList.contains('active')) {
+                closeDrawer();
+            }
+        });
 
+        stepPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const targetStep = parseInt(pill.dataset.step, 10);
+                if (targetStep === 2 && getSelectedCheckboxes().length === 0) {
+                    showError('Please select at least one service before continuing.');
+                    return;
+                }
+                goToStep(targetStep);
+            });
+        });
+
+        if (nextStepBtn) {
+            nextStepBtn.addEventListener('click', () => {
+                if (getSelectedCheckboxes().length === 0) {
+                    showError('Please select at least one service to continue.');
+                    return;
+                }
+                goToStep(2);
+            });
+        }
+        if (backStepBtn) backStepBtn.addEventListener('click', () => goToStep(1));
+        if (editServicesBtn) editServicesBtn.addEventListener('click', () => goToStep(1));
+
+        // Clear inline errors on typing/changing fields
+        bookingDrawer.querySelectorAll('#booking-name, #booking-phone, #booking-date, #booking-time').forEach(el => {
+            el.addEventListener('input', () => el.classList.remove('input-invalid'));
+            el.addEventListener('change', () => {
+                el.classList.remove('input-invalid');
+                clearError();
+            });
+        });
+
+        // Smart date initialization + quick picks + smart time slot disabling
+        const getTodayYMD = () => formatLocalYMD(new Date());
+        const getTomorrowYMD = () => {
+            const t = new Date();
+            t.setDate(t.getDate() + 1);
+            return formatLocalYMD(t);
+        };
+
+        const syncQuickDateButtons = () => {
+            if (!dateInput) return;
+            const val = dateInput.value;
+            quickDateBtns.forEach(btn => {
+                const target = btn.dataset.offset === '0' ? getTodayYMD() : getTomorrowYMD();
+                btn.classList.toggle('active', val === target);
+            });
+        };
+
+        const updateTimeSlots = () => {
+            if (!timeSelect || !dateInput) return;
+            const isToday = dateInput.value === getTodayYMD();
+            const currentHour = new Date().getHours();
+            let availableCount = 0;
+
+            Array.from(timeSelect.options).forEach(opt => {
+                if (!opt.value) return;
+                const slotHour = parseInt(opt.dataset.hour, 10);
+                const isPast = isToday && slotHour <= currentHour;
+                opt.disabled = isPast;
+                if (!isPast) availableCount++;
+            });
+
+            // Reset selected option if it just became disabled
+            const selectedOpt = timeSelect.options[timeSelect.selectedIndex];
+            if (selectedOpt && selectedOpt.disabled) {
+                timeSelect.value = '';
+            }
+
+            if (slotHintEl) {
+                if (isToday && availableCount === 0) {
+                    slotHintEl.textContent = 'Closed for today — pick Tomorrow';
+                } else if (isToday) {
+                    slotHintEl.textContent = `${availableCount} slot${availableCount === 1 ? '' : 's'} left today`;
+                } else {
+                    slotHintEl.textContent = 'Open 10 AM – 8 PM';
+                }
+            }
+        };
+
+        if (dateInput) {
+            dateInput.min = getTodayYMD();
+            dateInput.value = getTodayYMD();
+            dateInput.addEventListener('change', () => {
+                syncQuickDateButtons();
+                updateTimeSlots();
+            });
+            quickDateBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dateInput.value = btn.dataset.offset === '0' ? getTodayYMD() : getTomorrowYMD();
+                    syncQuickDateButtons();
+                    updateTimeSlots();
+                    clearError();
+                });
+            });
+            updateTimeSlots();
+        }
+
+        // Gender tabs — PRESERVE selections across Gentlemen & Ladies!
         genderTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 genderTabs.forEach(t => t.classList.remove('active'));
@@ -246,234 +445,390 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const activeGender = tab.dataset.gender;
                 bookingLists.forEach(list => {
-                    if (list.id === `booking-services-${activeGender}`) {
-                        list.classList.add('active');
-                    } else {
-                        list.classList.remove('active');
-                        // Clean up cross-category checkbox selection to prevent total calculations clash
-                        list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-                            cb.checked = false;
-                        });
-                    }
+                    list.classList.toggle('active', list.id === `booking-services-${activeGender}`);
                 });
+
                 renderBookingFilters();
-                updateBookingSummary();
+                applyServiceSearch();
+                updateFilterBadges();
             });
         });
 
-        // Dynamic filters and selection badges updater
+        // Helper: get active list & selected checkboxes
+        const getActiveGender = () => {
+            const tab = bookingDrawer.querySelector('.booking-gender-tabs .gender-tab.active');
+            return tab ? tab.dataset.gender : 'gentlemen';
+        };
+        const getActiveList = () => document.getElementById(`booking-services-${getActiveGender()}`);
+        const getSelectedCheckboxes = () => bookingCheckboxes.filter(cb => cb.checked);
+
+        // Live search filtering
+        const applyServiceSearch = () => {
+            const activeList = getActiveList();
+            const filtersContainer = document.getElementById('booking-category-filters');
+            if (!activeList) return;
+
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            if (searchClearBtn) searchClearBtn.style.display = query ? 'block' : 'none';
+
+            const groups = activeList.querySelectorAll('.booking-service-group');
+
+            if (!query) {
+                if (filtersContainer) filtersContainer.style.display = 'flex';
+                if (noResultsEl) noResultsEl.style.display = 'none';
+
+                const activePill = filtersContainer ? filtersContainer.querySelector('.booking-filter-pill.active') : null;
+                const activeIdx = activePill ? parseInt(activePill.dataset.index, 10) : 0;
+
+                groups.forEach((group, idx) => {
+                    group.style.display = idx === activeIdx ? 'block' : 'none';
+                    group.querySelectorAll('.booking-service-item').forEach(item => {
+                        item.style.display = 'flex';
+                    });
+                });
+                return;
+            }
+
+            if (filtersContainer) filtersContainer.style.display = 'none';
+            let totalMatches = 0;
+
+            groups.forEach(group => {
+                let groupMatches = 0;
+                const items = group.querySelectorAll('.booking-service-item');
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    const matches = text.includes(query);
+                    item.style.display = matches ? 'flex' : 'none';
+                    if (matches) {
+                        groupMatches++;
+                        totalMatches++;
+                    }
+                });
+                group.style.display = groupMatches > 0 ? 'block' : 'none';
+            });
+
+            if (noResultsEl) noResultsEl.style.display = totalMatches === 0 ? 'block' : 'none';
+        };
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyServiceSearch);
+        }
+        if (searchClearBtn) {
+            searchClearBtn.addEventListener('click', () => {
+                if (searchInput) {
+                    searchInput.value = '';
+                    searchInput.focus();
+                }
+                applyServiceSearch();
+            });
+        }
+
+        // Dynamic category filter pills
         function renderBookingFilters() {
             const filtersContainer = document.getElementById('booking-category-filters');
-            if (!filtersContainer) return;
-            
-            const activeGenderTab = bookingDrawer.querySelector('.booking-gender-tabs .gender-tab.active');
-            const activeGender = activeGenderTab ? activeGenderTab.dataset.gender : 'gentlemen';
-            const activeList = document.getElementById(`booking-services-${activeGender}`);
-            if (!activeList) return;
-            
+            const activeList = getActiveList();
+            if (!filtersContainer || !activeList) return;
+
             const groups = activeList.querySelectorAll('.booking-service-group');
             filtersContainer.innerHTML = '';
-            
+
             groups.forEach((group, index) => {
                 const h4 = group.querySelector('h4');
                 if (!h4) return;
-                const categoryName = h4.textContent;
-                
                 const pill = document.createElement('button');
+                pill.type = 'button';
                 pill.className = `booking-filter-pill ${index === 0 ? 'active' : ''}`;
                 pill.dataset.index = index;
-                pill.innerHTML = `<span>${categoryName}</span><span class="selection-badge" style="display:none;">0</span>`;
-                
-                if (index === 0) {
-                    group.style.display = 'block';
-                } else {
-                    group.style.display = 'none';
-                }
-                
+                pill.innerHTML = `<span>${h4.textContent}</span><span class="selection-badge" style="display:none;">0</span>`;
+
                 pill.addEventListener('click', () => {
                     filtersContainer.querySelectorAll('.booking-filter-pill').forEach(p => p.classList.remove('active'));
                     pill.classList.add('active');
-                    
+
                     groups.forEach((g, idx) => {
-                        if (idx === index) {
-                            g.style.display = 'block';
-                            g.style.animation = 'fadeSlideUp 0.3s ease forwards';
-                        } else {
-                            g.style.display = 'none';
-                        }
+                        g.style.display = idx === index ? 'block' : 'none';
+                        if (idx === index) g.style.animation = 'fadeSlideUp 0.3s ease forwards';
                     });
                 });
-                
+
                 filtersContainer.appendChild(pill);
             });
-            
+
+            applyServiceSearch();
             updateFilterBadges();
         }
 
         function updateFilterBadges() {
             const filtersContainer = document.getElementById('booking-category-filters');
-            if (!filtersContainer) return;
-            
-            const activeGenderTab = bookingDrawer.querySelector('.booking-gender-tabs .gender-tab.active');
-            const activeGender = activeGenderTab ? activeGenderTab.dataset.gender : 'gentlemen';
-            const activeList = document.getElementById(`booking-services-${activeGender}`);
-            if (!activeList) return;
-            
-            const groups = activeList.querySelectorAll('.booking-service-group');
-            const pills = filtersContainer.querySelectorAll('.booking-filter-pill');
-            
-            groups.forEach((group, index) => {
-                const checkedCheckboxes = group.querySelectorAll('input[type="checkbox"]:checked');
-                const pill = pills[index];
-                if (!pill) return;
-                
-                const badge = pill.querySelector('.selection-badge');
-                if (badge) {
-                    if (checkedCheckboxes.length > 0) {
-                        badge.textContent = checkedCheckboxes.length;
-                        badge.style.display = 'flex';
-                    } else {
-                        badge.style.display = 'none';
+            const activeList = getActiveList();
+            if (filtersContainer && activeList) {
+                const groups = activeList.querySelectorAll('.booking-service-group');
+                const pills = filtersContainer.querySelectorAll('.booking-filter-pill');
+                groups.forEach((group, index) => {
+                    const count = group.querySelectorAll('input[type="checkbox"]:checked').length;
+                    const badge = pills[index] ? pills[index].querySelector('.selection-badge') : null;
+                    if (badge) {
+                        badge.textContent = count;
+                        badge.style.display = count > 0 ? 'flex' : 'none';
+                    }
+                });
+            }
+
+            // Update gender tab badges
+            ['gentlemen', 'ladies'].forEach(g => {
+                const listEl = document.getElementById(`booking-services-${g}`);
+                const badgeEl = document.getElementById(`gender-badge-${g}`);
+                if (!listEl || !badgeEl) return;
+                const count = listEl.querySelectorAll('input[type="checkbox"]:checked').length;
+                badgeEl.textContent = count;
+                badgeEl.style.display = count > 0 ? 'inline-flex' : 'none';
+            });
+        }
+
+        // Render removable chips for selected services
+        const renderChipsInto = (container, selected, showGenderTag) => {
+            if (!container) return;
+            container.innerHTML = '';
+            selected.forEach(cb => {
+                const isLadies = Boolean(cb.closest('#booking-services-ladies'));
+                const chip = document.createElement('span');
+                chip.className = 'service-chip';
+                const tag = showGenderTag ? `<span class="chip-gender">${isLadies ? 'L' : 'G'}</span>` : '';
+                chip.innerHTML = `${tag}<span>${cb.dataset.name}</span><button type="button" class="chip-remove" aria-label="Remove ${cb.dataset.name}">&times;</button>`;
+                chip.querySelector('.chip-remove').addEventListener('click', () => {
+                    cb.checked = false;
+                    updateBookingSummary();
+                });
+                container.appendChild(chip);
+            });
+        };
+
+        // Click-to-book sync map for Services Menu
+        const normalizeServiceName = (str) => (str || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim();
+
+        const findMatchingCheckbox = (gender, name, price) => {
+            const listEl = document.getElementById(`booking-services-${gender}`);
+            if (!listEl) return null;
+            const cbs = Array.from(listEl.querySelectorAll('input[type="checkbox"]'));
+            const exact = cbs.find(cb => cb.dataset.name.toLowerCase() === name.toLowerCase() && parseInt(cb.dataset.price, 10) === price);
+            if (exact) return exact;
+
+            const targetNorm = normalizeServiceName(name);
+            const samePrice = cbs.filter(cb => parseInt(cb.dataset.price, 10) === price);
+            let best = null;
+            let bestScore = -1;
+            samePrice.forEach(cb => {
+                const cbNorm = normalizeServiceName(cb.dataset.name);
+                if (cbNorm === targetNorm) {
+                    best = cb;
+                    bestScore = 999;
+                } else {
+                    const targetWords = targetNorm.split(' ').filter(Boolean);
+                    const overlap = targetWords.filter(w => cbNorm.includes(w)).length;
+                    if (overlap > bestScore) {
+                        best = cb;
+                        bestScore = overlap;
                     }
                 }
             });
-        }
+            return best || (samePrice.length === 1 ? samePrice[0] : null);
+        };
 
-        // Summation details and tick counter
+        const menuPairs = [];
+        document.querySelectorAll('#men-services .service-list li, #women-services .service-list li').forEach(li => {
+            const spans = li.querySelectorAll('span');
+            if (spans.length < 2) return;
+            const nameText = spans[0].textContent.trim();
+            const priceText = spans[1].textContent.trim();
+            const priceMatch = priceText.match(/₹([\d,]+)/);
+            if (!priceMatch) return;
+            const priceNum = parseInt(priceMatch[1].replace(/,/g, ''), 10);
+            const gender = li.closest('#men-services') ? 'gentlemen' : 'ladies';
+            const matchedCb = findMatchingCheckbox(gender, nameText, priceNum);
+            if (!matchedCb) return;
+
+            spans[0].classList.add('service-item-name');
+            const rightWrap = document.createElement('div');
+            rightWrap.className = 'service-item-right';
+            const priceSpan = spans[1];
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'service-add-btn';
+            addBtn.textContent = '+';
+            addBtn.title = `Add ${nameText} to reservation`;
+            addBtn.setAttribute('aria-label', `Add ${nameText} to reservation`);
+
+            rightWrap.appendChild(priceSpan);
+            rightWrap.appendChild(addBtn);
+            li.appendChild(rightWrap);
+
+            const toggleService = () => {
+                matchedCb.checked = !matchedCb.checked;
+                updateBookingSummary();
+                if (matchedCb.checked) {
+                    showToast(`Added "${matchedCb.dataset.name}"`);
+                } else {
+                    showToast(`Removed "${matchedCb.dataset.name}"`);
+                }
+            };
+
+            addBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleService();
+            });
+            li.addEventListener('click', toggleService);
+
+            menuPairs.push({ cb: matchedCb, btn: addBtn });
+        });
+
+        const syncMenuButtons = () => {
+            menuPairs.forEach(({ cb, btn }) => {
+                if (cb.checked) {
+                    btn.classList.add('added');
+                    btn.textContent = '✓';
+                } else {
+                    btn.classList.remove('added');
+                    btn.textContent = '+';
+                }
+            });
+        };
+
+        // Summation, chips, badges, navbar count & menu button sync
         function updateBookingSummary() {
             const countSpan = document.getElementById('selected-count');
             const totalSpan = document.getElementById('booking-total-price');
-            let count = 0;
+            const selected = getSelectedCheckboxes();
             let total = 0;
+            let hasRange = false;
+            let hasMen = false;
+            let hasWomen = false;
 
-            bookingCheckboxes.forEach(cb => {
-                if (cb.checked) {
-                    count++;
-                    total += parseInt(cb.dataset.price, 10) || 0;
-                }
+            selected.forEach(cb => {
+                total += parseInt(cb.dataset.price, 10) || 0;
+                if (cb.dataset.range) hasRange = true;
+                if (cb.closest('#booking-services-ladies')) hasWomen = true;
+                else hasMen = true;
             });
 
-            if (countSpan) countSpan.textContent = count;
-            if (totalSpan) totalSpan.textContent = `₹${total.toLocaleString('en-IN')}`;
+            if (countSpan) countSpan.textContent = selected.length;
+            if (totalLabelEl) totalLabelEl.textContent = hasRange ? 'Estimated Starting Total:' : 'Estimated Total:';
+            if (totalSpan) totalSpan.textContent = `₹${total.toLocaleString('en-IN')}${hasRange ? '+' : ''}`;
+            if (navReserveBtn) navReserveBtn.textContent = selected.length > 0 ? `Reserve (${selected.length})` : 'Reserve';
+
+            const showGenderTag = hasMen && hasWomen;
+            renderChipsInto(footerChips, selected, showGenderTag);
+            renderChipsInto(reviewChips, selected, showGenderTag);
 
             updateFilterBadges();
+            syncMenuButtons();
+            if (selected.length > 0) clearError();
         }
 
-        // Attach change triggers to checkboxes
         bookingCheckboxes.forEach(cb => {
             cb.addEventListener('change', updateBookingSummary);
         });
 
-        // Initialize Booking Summary
         updateBookingSummary();
 
-        // Confirm Reservation via WhatsApp redirect API
-        const confirmBtn = document.getElementById('confirm-booking-btn');
+        // Confirm Reservation via WhatsApp (inline validation, multi-gender aware, notes)
         if (confirmBtn) {
             confirmBtn.addEventListener('click', () => {
+                clearError();
                 const nameInput = document.getElementById('booking-name');
                 const phoneInput = document.getElementById('booking-phone');
-                const dateInput = document.getElementById('booking-date');
-                const timeSelect = document.getElementById('booking-time');
+                const notesInput = document.getElementById('booking-notes');
 
                 const name = nameInput ? nameInput.value.trim() : '';
                 const phone = phoneInput ? phoneInput.value.trim() : '';
                 const date = dateInput ? dateInput.value : '';
                 const time = timeSelect ? timeSelect.value : '';
+                const notes = notesInput ? notesInput.value.trim() : '';
 
-                // Get selected services
-                const selectedServices = [];
-                let totalAmount = 0;
-
-                bookingCheckboxes.forEach(cb => {
-                    if (cb.checked) {
-                        selectedServices.push({
-                            name: cb.dataset.name,
-                            price: parseInt(cb.dataset.price, 10) || 0
-                        });
-                        totalAmount += parseInt(cb.dataset.price, 10) || 0;
-                    }
-                });
-
-                // Standard Form Field Validation
+                const selected = getSelectedCheckboxes();
+                if (selected.length === 0) {
+                    goToStep(1);
+                    showError('Please select at least one service to proceed.');
+                    return;
+                }
                 if (!name) {
-                    alert('Please enter your name.');
-                    if (nameInput) nameInput.focus();
+                    showError('Please enter your full name.', nameInput);
                     return;
                 }
-                if (!phone) {
-                    alert('Please enter your phone number.');
-                    if (phoneInput) phoneInput.focus();
-                    return;
-                }
-                // Phone number basic check (must have digits, at least 10 numbers)
                 const cleanPhone = phone.replace(/\D/g, '');
                 if (cleanPhone.length < 10) {
-                    alert('Please enter a valid phone number (at least 10 digits).');
-                    if (phoneInput) phoneInput.focus();
+                    showError('Please enter a valid 10-digit phone number.', phoneInput);
                     return;
                 }
                 if (!date) {
-                    alert('Please select your preferred appointment date.');
-                    if (dateInput) dateInput.focus();
+                    showError('Please select your preferred appointment date.', dateInput);
                     return;
                 }
 
-                // Verify that the date is not in the past (using local midnight comparison)
-                const selectedDate = new Date(date);
-                selectedDate.setHours(0, 0, 0, 0);
+                const selectedDate = parseLocalYMD(date);
                 const today = new Date();
                 today.setHours(0, 0, 0, 0);
-                if (selectedDate < today) {
-                    alert('Please select a current or future date for your appointment.');
-                    if (dateInput) dateInput.focus();
+                if (!selectedDate || selectedDate < today) {
+                    showError('Please select today or a future date.', dateInput);
                     return;
                 }
 
                 if (!time) {
-                    alert('Please select your preferred time slot.');
-                    if (timeSelect) timeSelect.focus();
-                    return;
-                }
-                if (selectedServices.length === 0) {
-                    alert('Please select at least one premium service to proceed.');
+                    showError('Please select your preferred time slot.', timeSelect);
                     return;
                 }
 
-                // Format the chosen reservation date beautifully
-                let formattedDate = date;
-                try {
-                    const parsedDate = new Date(date);
-                    if (!isNaN(parsedDate.getTime())) {
-                        const d = String(parsedDate.getDate()).padStart(2, '0');
-                        const m = String(parsedDate.getMonth() + 1).padStart(2, '0');
-                        const y = parsedDate.getFullYear();
-                        formattedDate = `${d}/${m}/${y}`;
-                    }
-                } catch (e) {}
+                const d = String(selectedDate.getDate()).padStart(2, '0');
+                const m = String(selectedDate.getMonth() + 1).padStart(2, '0');
+                const y = selectedDate.getFullYear();
+                const formattedDate = `${d}/${m}/${y}`;
 
-                // Build active category gender indicator
-                const activeGenderTab = bookingDrawer.querySelector('.booking-gender-tabs .gender-tab.active');
-                const genderLabel = activeGenderTab && activeGenderTab.dataset.gender === 'ladies' ? 'Ladies' : 'Gentlemen';
+                const menSelected = [];
+                const womenSelected = [];
+                let totalAmount = 0;
+                let hasRange = false;
 
-                // Emojis and spacing for luxurious WhatsApp confirmation card
+                selected.forEach(cb => {
+                    const price = parseInt(cb.dataset.price, 10) || 0;
+                    const priceLabel = cb.dataset.range ? cb.dataset.range : `₹${price.toLocaleString('en-IN')}`;
+                    if (cb.dataset.range) hasRange = true;
+                    totalAmount += price;
+                    const entry = { name: cb.dataset.name, priceLabel };
+                    if (cb.closest('#booking-services-ladies')) womenSelected.push(entry);
+                    else menSelected.push(entry);
+                });
+
                 let msg = `✨ *NEW RESERVATION - PEARL SALON* ✨\n`;
                 msg += `----------------------------------\n`;
                 msg += `👤 *Name:* ${name}\n`;
                 msg += `📞 *Phone:* ${phone}\n`;
                 msg += `📅 *Date:* ${formattedDate}\n`;
                 msg += `⏰ *Time:* ${time}\n\n`;
-                msg += `💇‍♀️ *Services Selected (${genderLabel}):*\n`;
-                selectedServices.forEach(srv => {
-                    msg += `- ${srv.name} (₹${srv.price.toLocaleString('en-IN')})\n`;
-                });
-                msg += `\n💰 *Total Amount:* ₹${totalAmount.toLocaleString('en-IN')}\n`;
+
+                if (menSelected.length > 0 && womenSelected.length > 0) {
+                    msg += `💇 *Gentlemen Services:*\n`;
+                    menSelected.forEach(srv => { msg += `- ${srv.name} (${srv.priceLabel})\n`; });
+                    msg += `\n💇‍♀️ *Ladies Services:*\n`;
+                    womenSelected.forEach(srv => { msg += `- ${srv.name} (${srv.priceLabel})\n`; });
+                } else if (womenSelected.length > 0) {
+                    msg += `💇‍♀️ *Services Selected (Ladies):*\n`;
+                    womenSelected.forEach(srv => { msg += `- ${srv.name} (${srv.priceLabel})\n`; });
+                } else {
+                    msg += `💇 *Services Selected (Gentlemen):*\n`;
+                    menSelected.forEach(srv => { msg += `- ${srv.name} (${srv.priceLabel})\n`; });
+                }
+
+                if (notes) {
+                    msg += `\n📝 *Notes:* ${notes}\n`;
+                }
+
+                msg += `\n💰 *${hasRange ? 'Estimated Starting Total' : 'Total Amount'}:* ₹${totalAmount.toLocaleString('en-IN')}${hasRange ? '+' : ''}\n`;
                 msg += `----------------------------------\n`;
                 msg += `Please confirm my slot. Thank you!`;
 
-                const urlEncodedText = encodeURIComponent(msg);
-                const redirectUrl = `https://api.whatsapp.com/send?phone=919894222089&text=${urlEncodedText}`;
-                
+                const redirectUrl = `https://api.whatsapp.com/send?phone=919894222089&text=${encodeURIComponent(msg)}`;
                 window.open(redirectUrl, '_blank');
             });
         }
@@ -540,8 +895,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     const activeCat = document.getElementById(activeMainTab.dataset.target);
                     const activeSubTab = activeCat ? activeCat.querySelector('.sub-tab.active') : null;
                     if (activeSubTab) {
-                        const pageMatch = activeSubTab.dataset.img.match(/_page_(\d+)\.png/);
-                        currentPage = pageMatch ? parseInt(pageMatch[1], 10) : 1;
+                        if (activeSubTab.dataset.brochurePage) {
+                            currentPage = parseInt(activeSubTab.dataset.brochurePage, 10) || 1;
+                        } else {
+                            const pageMatch = activeSubTab.dataset.img.match(/_page_(\d+)\.png/);
+                            currentPage = pageMatch ? parseInt(pageMatch[1], 10) : 1;
+                        }
                     }
                 }
                 brochureModal.classList.add('active');
