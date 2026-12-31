@@ -540,6 +540,19 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        // Mouse wheel moves the sideways rows (categories, selected services).
+        // At either end the wheel goes back to normal scrolling.
+        [document.getElementById('booking-category-filters'), footerChips].forEach(row => {
+            if (!row) return;
+            row.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+                const step = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+                const before = row.scrollLeft;
+                row.scrollLeft += step;
+                if (row.scrollLeft !== before) e.preventDefault();
+            }, { passive: false });
+        });
+
         // Dynamic category filter pills
         function renderBookingFilters() {
             const filtersContainer = document.getElementById('booking-category-filters');
@@ -562,6 +575,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     filtersContainer.querySelectorAll('.booking-filter-pill').forEach(p => p.classList.remove('active'));
                     pill.classList.add('active');
                     activeList.scrollTop = 0;
+                    // Centre the chosen category so its neighbours can be reached too
+                    filtersContainer.scrollTo({
+                        left: pill.offsetLeft - filtersContainer.offsetLeft - (filtersContainer.clientWidth - pill.offsetWidth) / 2,
+                        behavior: 'smooth'
+                    });
 
                     groups.forEach((g, idx) => {
                         g.style.display = idx === index ? 'block' : 'none';

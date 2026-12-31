@@ -529,6 +529,17 @@ a, button, select, input[type="checkbox"], input[type="range"], .services-grid, 
 .booking-category-filters::-webkit-scrollbar {
     display: none;
 }
+/* Mouse users can't swipe, so give them a visible scrollbar */
+@media (hover: hover) and (pointer: fine) {
+    .booking-category-filters { scrollbar-width: auto; }
+    .booking-category-filters::-webkit-scrollbar { display: block; height: 8px; }
+    .booking-category-filters::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 10px; }
+    .booking-category-filters::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.55); border-radius: 10px; }
+    .booking-category-filters::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    @supports not selector(::-webkit-scrollbar) {
+        .booking-category-filters { scrollbar-width: thin; scrollbar-color: rgba(201, 169, 110, 0.55) rgba(255, 255, 255, 0.06); }
+    }
+}
 .booking-filter-pill {
     background: transparent;
     border: 1px solid var(--border-l);
