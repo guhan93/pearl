@@ -8,12 +8,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" as="image" href="assets/video/hero_poster.webp">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
     <!-- CUSTOM CURSOR -->
-    <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
 
     <!-- CINEMATIC INTRO -->
@@ -43,8 +43,9 @@
     <!-- HERO -->
     <section class="hero" id="hero-section">
         <div class="video-container" id="hero-video-wrap" style="opacity:0;">
-            <video autoplay muted loop playsinline>
-                <source src="assets/video/hero.mp4" type="video/mp4">
+            <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero_poster.webp">
+                <source src="assets/video/hero_mobile.mp4" type="video/mp4" media="(max-width: 768px)">
+                <source src="assets/video/hero_desktop.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
         </div>
@@ -80,7 +81,7 @@
                 <div class="about-image-column fade-left">
                     <div class="about-image-frame">
                         <div class="parallax-wrap">
-                            <img src="assets/Founder/WhatsApp%20Image%202026-05-29%20at%2018.46.00.jpeg" alt="Founders of Pearl Salon" class="parallax-img">
+                            <img src="assets/Founder/founders.webp" width="908" height="933" loading="lazy" decoding="async" alt="Founders of Pearl Salon" class="parallax-img">
                         </div>
                         <div class="frame-border-accent"></div>
                         <p class="image-caption">The Founders of Pearl Salon</p>
@@ -147,29 +148,29 @@
             <div class="accent-line center fade-up"></div>
             
             <div class="services-grid stagger-children" id="view-services-btn">
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_10.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_10.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/barbershop.png" alt="Hair"><h3>Hair</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/barbershop.png" alt="Hair"><h3>Hair</h3></div>
                 </div>
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_12.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_12.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/hair-brush.png" alt="Colour"><h3>Colour</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/hair-brush.png" alt="Colour"><h3>Colour</h3></div>
                 </div>
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_20.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_20.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/nail-polish.png" alt="Nails"><h3>Nails</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/nail-polish.png" alt="Nails"><h3>Nails</h3></div>
                 </div>
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_8.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_8.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/sparkling.png" alt="Aesthetic"><h3>Aesthetic</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/sparkling.png" alt="Aesthetic"><h3>Aesthetic</h3></div>
                 </div>
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_22.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_22.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/massage.png" alt="Massage"><h3>Massage</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/massage.png" alt="Massage"><h3>Massage</h3></div>
                 </div>
-                <div class="service-card stagger-item" style="background-image: url('assets/img/ladies/ladies_page_6.png');">
+                <div class="service-card stagger-item" data-bg="assets/img/ladies/ladies_page_6.webp">
                     <div class="card-overlay"></div>
-                    <div class="card-content"><img src="https://img.icons8.com/ios/50/ffffff/spa-mask.png" alt="Facial"><h3>Facial</h3></div>
+                    <div class="card-content"><img loading="lazy" src="https://img.icons8.com/ios/50/ffffff/spa-mask.png" alt="Facial"><h3>Facial</h3></div>
                 </div>
             </div>
 
@@ -191,12 +192,12 @@
             <!-- MEN -->
             <div id="men-services" class="service-category active">
                 <div class="sub-tabs">
-                    <button class="sub-tab active" data-img="gents_page_2.png" data-brochure-page="3" data-target="men-hair">Hair & Beard</button>
-                    <button class="sub-tab" data-img="gents_page_8.png" data-brochure-page="3" data-target="men-colouring">Colouring</button>
-                    <button class="sub-tab" data-img="gents_page_6.png" data-brochure-page="7" data-target="men-facial">Facial</button>
-                    <button class="sub-tab" data-img="gents_page_12.png" data-brochure-page="9" data-target="men-spa">Hair Spa</button>
-                    <button class="sub-tab" data-img="gents_page_10.png" data-brochure-page="11" data-target="men-manicure">Mani/Pedi</button>
-                    <button class="sub-tab" data-img="gents_page_14.png" data-brochure-page="15" data-target="men-massage">Massage</button>
+                    <button class="sub-tab active" data-img="gents_page_2.webp" data-brochure-page="3" data-target="men-hair">Hair & Beard</button>
+                    <button class="sub-tab" data-img="gents_page_8.webp" data-brochure-page="3" data-target="men-colouring">Colouring</button>
+                    <button class="sub-tab" data-img="gents_page_6.webp" data-brochure-page="7" data-target="men-facial">Facial</button>
+                    <button class="sub-tab" data-img="gents_page_12.webp" data-brochure-page="9" data-target="men-spa">Hair Spa</button>
+                    <button class="sub-tab" data-img="gents_page_10.webp" data-brochure-page="11" data-target="men-manicure">Mani/Pedi</button>
+                    <button class="sub-tab" data-img="gents_page_14.webp" data-brochure-page="15" data-target="men-massage">Massage</button>
                 </div>
                 <div class="service-display">
                     <div class="service-lists">
@@ -319,27 +320,27 @@
                                 <li><span>Relaxing Foot & Leg Massage (30 min)</span><span>₹1,000</span></li>
                                 <li><span>Relaxing Neck & Back Massage (30 min)</span><span>₹1,000</span></li>
                                 <li><span>Relaxing Body Massage</span><span>₹2,500</span></li>
-                                <li><span>Hot Stone Body Massage</span><span>₹2,800</span></li>
+                                <li><span>Hot Stone Body Massage (Body Massage Included)</span><span>₹2,800</span></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="service-image-display"><img id="men-active-image" src="assets/img/gents/gents_page_2.png" alt="Service"></div>
+                    <div class="service-image-display"><img id="men-active-image" src="assets/img/gents/gents_page_2.webp" loading="lazy" decoding="async" alt="Service"></div>
                 </div>
             </div>
             <!-- WOMEN -->
             <div id="women-services" class="service-category">
                 <div class="sub-tabs">
-                    <button class="sub-tab active" data-img="ladies_page_10.png" data-brochure-page="11" data-target="women-hair">Hair Style</button>
-                    <button class="sub-tab" data-img="ladies_page_2.png" data-brochure-page="3" data-target="women-eyebrow">Eyebrow</button>
-                    <button class="sub-tab" data-img="ladies_page_4.png" data-brochure-page="5" data-target="women-bleach">Bleach</button>
-                    <button class="sub-tab" data-img="ladies_page_6.png" data-brochure-page="7" data-target="women-facial">Facial</button>
-                    <button class="sub-tab" data-img="ladies_page_8.png" data-brochure-page="9" data-target="women-aesthetic">Aesthetic</button>
-                    <button class="sub-tab" data-img="ladies_page_12.png" data-brochure-page="13" data-target="women-colour-spa">Colour & Spa</button>
-                    <button class="sub-tab" data-img="ladies_page_14.png" data-brochure-page="15" data-target="women-straightening">Straightening</button>
-                    <button class="sub-tab" data-img="ladies_page_16.png" data-brochure-page="17" data-target="women-waxing">Waxing</button>
-                    <button class="sub-tab" data-img="ladies_page_18.png" data-brochure-page="19" data-target="women-manipedi">Mani/Pedi</button>
-                    <button class="sub-tab" data-img="ladies_page_20.png" data-brochure-page="21" data-target="women-nails">Nails</button>
-                    <button class="sub-tab" data-img="ladies_page_22.png" data-brochure-page="23" data-target="women-massage">Massage</button>
+                    <button class="sub-tab active" data-img="ladies_page_10.webp" data-brochure-page="11" data-target="women-hair">Hair Style</button>
+                    <button class="sub-tab" data-img="ladies_page_2.webp" data-brochure-page="3" data-target="women-eyebrow">Eyebrow</button>
+                    <button class="sub-tab" data-img="ladies_page_4.webp" data-brochure-page="5" data-target="women-bleach">Bleach</button>
+                    <button class="sub-tab" data-img="ladies_page_6.webp" data-brochure-page="7" data-target="women-facial">Facial</button>
+                    <button class="sub-tab" data-img="ladies_page_8.webp" data-brochure-page="9" data-target="women-aesthetic">Aesthetic</button>
+                    <button class="sub-tab" data-img="ladies_page_12.webp" data-brochure-page="13" data-target="women-colour-spa">Colour & Spa</button>
+                    <button class="sub-tab" data-img="ladies_page_14.webp" data-brochure-page="15" data-target="women-straightening">Straightening</button>
+                    <button class="sub-tab" data-img="ladies_page_16.webp" data-brochure-page="17" data-target="women-waxing">Waxing</button>
+                    <button class="sub-tab" data-img="ladies_page_18.webp" data-brochure-page="19" data-target="women-manipedi">Mani/Pedi</button>
+                    <button class="sub-tab" data-img="ladies_page_20.webp" data-brochure-page="21" data-target="women-nails">Nails</button>
+                    <button class="sub-tab" data-img="ladies_page_22.webp" data-brochure-page="23" data-target="women-massage">Massage</button>
                 </div>
                 <div class="service-display">
                     <div class="service-lists">
@@ -474,6 +475,7 @@
                                 <li><span>Straightening (Medium to Long)</span><span>₹9,000+</span></li>
                                 <li><span>Botoliss (Smooth & Shine)</span><span>₹11,000</span></li>
                             </ul>
+                            <p class="service-note">Botoliss is a process which smooths the hair cuticle to make hair shinier and straighter. It reduces frizziness.</p>
                             <div class="sub-group-title">Ironing, Tongs & Crimping</div>
                             <ul>
                                 <li><span>Ironing (Below Shoulder)</span><span>₹1,200</span></li>
@@ -563,14 +565,14 @@
                             <ul>
                                 <li><span>Blended Oil Bliss (Neck, Shoulder, Back & Hand with Wash & Blast Dry)</span><span>₹1,500</span></li>
                                 <li><span>Relaxing Body Massage</span><span>₹2,500</span></li>
-                                <li><span>Hot Stone Body Massage</span><span>₹3,000</span></li>
+                                <li><span>Hot Stone Body Massage (Body Massage Included)</span><span>₹3,000</span></li>
                                 <li><span>Body Polishing</span><span>₹3,600</span></li>
                                 <li><span>Relaxing Foot & Leg Massage (30 min)</span><span>₹1,000</span></li>
                                 <li><span>Relaxing Neck & Back Massage (30 min)</span><span>₹1,000</span></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="service-image-display"><img id="women-active-image" src="assets/img/ladies/ladies_page_10.png" alt="Service"></div>
+                    <div class="service-image-display"><img id="women-active-image" src="assets/img/ladies/ladies_page_10.webp" loading="lazy" decoding="async" alt="Service"></div>
                 </div>
             </div>
         </div>
@@ -584,20 +586,20 @@
             <div class="accent-line center fade-up"></div>
             <div class="swiper portfolio-swiper scale-in">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><img src="assets/our_work/ow_1.jpeg" alt="Layered Haircut & Styling"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.42.jpeg" alt="Sleek Hair Smoothing & Straightening"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_1.webp" loading="lazy" decoding="async" alt="Layered Haircut & Styling"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_2.webp" loading="lazy" decoding="async" alt="Sleek Hair Smoothing & Straightening"></div>
                     <div class="swiper-slide">
-                        <video autoplay muted loop playsinline class="portfolio-video" style="width:100%; height:100%; object-fit:cover;">
-                            <source src="assets/our_work/WhatsApp%20Video%202026-12-09%20at%2018.06.44.mp4" type="video/mp4">
+                        <video muted loop playsinline preload="none" poster="assets/our_work/work_video_poster.webp" class="portfolio-video" style="width:100%; height:100%; object-fit:cover;">
+                            <source src="assets/our_work/work_video.mp4" type="video/mp4">
                         </video>
                     </div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.43.jpeg" alt="Bridal Makeup & Saree Draping"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.43%20(1).jpeg" alt="Voluminous Layered Cut & Blow Dry"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.43%20(2).jpeg" alt="Signature Feathered Hair Styling"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.46%20(1).jpeg" alt="Gold Chrome French Tip Nails"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.46.jpeg" alt="Cat Eye Gel Nail Extensions"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.45.jpeg" alt="Hand-Painted Floral Nail Art"></div>
-                    <div class="swiper-slide"><img src="assets/our_work/WhatsApp%20Image%202026-12-09%20at%2018.06.47.jpeg" alt="Bespoke Gold & Maroon Nail Design"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_3.webp" loading="lazy" decoding="async" alt="Bridal Makeup & Saree Draping"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_4.webp" loading="lazy" decoding="async" alt="Voluminous Layered Cut & Blow Dry"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_5.webp" loading="lazy" decoding="async" alt="Signature Feathered Hair Styling"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_6.webp" loading="lazy" decoding="async" alt="Gold Chrome French Tip Nails"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_7.webp" loading="lazy" decoding="async" alt="Cat Eye Gel Nail Extensions"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_8.webp" loading="lazy" decoding="async" alt="Hand-Painted Floral Nail Art"></div>
+                    <div class="swiper-slide"><img src="assets/our_work/work_9.webp" loading="lazy" decoding="async" alt="Bespoke Gold & Maroon Nail Design"></div>
                 </div>
                 <div class="swiper-pagination"></div>
             </div>
@@ -613,28 +615,28 @@
             
             <div class="editorial-grid fade-up">
                 <div class="grid-item" data-index="0">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49.jpeg" alt="Luxurious Styling Stations & Premium Interiors">
+                    <img src="assets/our_space/space_1_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Luxurious Styling Stations & Premium Interiors">
                 </div>
                 <div class="grid-item" data-index="1">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.50.jpeg" alt="Warm Elegance & Bespoke Lighting Design">
+                    <img src="assets/our_space/space_2_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Warm Elegance & Bespoke Lighting Design">
                 </div>
                 <div class="grid-item" data-index="2">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.48%20(1).jpeg" alt="Chic Vanity Mirror & Cozy Lounge Styling">
+                    <img src="assets/our_space/space_3_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Chic Vanity Mirror & Cozy Lounge Styling">
                 </div>
                 <div class="grid-item" data-index="3">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49%20(1).jpeg" alt="Grand Open-Concept Salon Space & Atmosphere">
+                    <img src="assets/our_space/space_4_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Grand Open-Concept Salon Space & Atmosphere">
                 </div>
                 <div class="grid-item" data-index="4">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.48%20(2).jpeg" alt="Premium Hair Washing & Rejuvenation Area">
+                    <img src="assets/our_space/space_5_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Premium Hair Washing & Rejuvenation Area">
                 </div>
                 <div class="grid-item" data-index="5">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.50%20(1).jpeg" alt="Elegant Product Presentation & Shelving">
+                    <img src="assets/our_space/space_6_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Elegant Product Presentation & Shelving">
                 </div>
                 <div class="grid-item" data-index="6">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49%20(2).jpeg" alt="Polished Grooming Stations & Custom Seating">
+                    <img src="assets/our_space/space_7_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Polished Grooming Stations & Custom Seating">
                 </div>
                 <div class="grid-item" data-index="7">
-                    <img src="assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.51.jpeg" alt="Immersive Aesthetic Therapy & Treatment Rooms">
+                    <img src="assets/our_space/space_8_small.webp" width="600" height="800" loading="lazy" decoding="async" alt="Immersive Aesthetic Therapy & Treatment Rooms">
                 </div>
             </div>
         </div>
@@ -642,7 +644,7 @@
 
     <!-- BOOKING CTA -->
     <section class="section-cta">
-        <div class="cta-bg-image" style="background-image: url('assets/img/ladies/ladies_page_1.png');"></div>
+        <div class="cta-bg-image" data-bg="assets/img/ladies/ladies_page_1.webp"></div>
         <div class="cta-dark-overlay"></div>
         <div class="cta-content text-center fade-up">
             <p class="section-eyebrow gold">Reservation</p>
@@ -752,7 +754,7 @@
                         <div class="booking-service-group">
                             <h4>Facial</h4>
                             <label class="booking-service-item"><input type="checkbox" data-name="Rejuvenating Facial" data-price="2200"><span>Rejuvenating Facial</span><span class="price">₹2,200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Young & Radiance (Only Youngster)" data-price="2650"><span>Young & Radiance</span><span class="price">₹2,650</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Young & Radiance (Only Youngster)" data-price="2650"><span>Young & Radiance (Only Youngster)</span><span class="price">₹2,650</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Insta Glow (Basic)" data-price="2850"><span>Insta Glow (Basic)</span><span class="price">₹2,850</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Advance Fruit [ Vitamin-C ]" data-price="3000"><span>Advance Fruit [ Vitamin-C ]</span><span class="price">₹3,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Advance Sensitive Skin" data-price="3000"><span>Advance Sensitive Skin</span><span class="price">₹3,000</span></label>
@@ -766,7 +768,7 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Firming & Lifting" data-price="4250"><span>Skin Firming & Lifting</span><span class="price">₹4,250</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Lightening - Advance" data-price="4350"><span>Skin Lightening - Advance</span><span class="price">₹4,350</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Polishing Gold" data-price="4500"><span>Skin Polishing Gold</span><span class="price">₹4,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Hydra Facial" data-price="4600"><span>Hydra Facial</span><span class="price">₹4,600</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Hydra Facial (Instant Glow & Hydration)" data-price="4600"><span>Hydra Facial (Instant Glow & Hydration)</span><span class="price">₹4,600</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Hydra Premium Facial" data-price="6000"><span>Hydra Premium Facial</span><span class="price">₹6,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Nano Hydra Advance" data-price="8000"><span>Nano Hydra Advance</span><span class="price">₹8,000</span></label>
                         </div>
@@ -798,11 +800,11 @@
                         </div>
                         <div class="booking-service-group">
                             <h4>Massage</h4>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Blended Oil Bliss (Wash & Blast Dry)" data-price="1400"><span>Blended Oil Bliss</span><span class="price">₹1,400</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Blended Oil Bliss (Neck, Shoulder, Back & Hand with Wash & Blast Dry)" data-price="1400"><span>Blended Oil Bliss (Neck, Shoulder, Back & Hand with Wash & Blast Dry)</span><span class="price">₹1,400</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Foot & Leg Massage (30 min)" data-price="1000"><span>Relaxing Foot & Leg Massage (30 min)</span><span class="price">₹1,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Neck & Back Massage (30 min)" data-price="1000"><span>Relaxing Neck & Back Massage (30 min)</span><span class="price">₹1,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Body Massage" data-price="2500"><span>Relaxing Body Massage</span><span class="price">₹2,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Hot Stone Body Massage" data-price="2800"><span>Hot Stone Body Massage</span><span class="price">₹2,800</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Hot Stone Body Massage (Body Massage Included)" data-price="2800"><span>Hot Stone Body Massage (Body Massage Included)</span><span class="price">₹2,800</span></label>
                         </div>
                     </div>
                     <div class="booking-services-list" id="booking-services-ladies">
@@ -826,8 +828,8 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Creative or Style Change (Med)" data-price="2200"><span>Creative or Style Change (Med)</span><span class="price">₹2,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Creative or Style Change (Long)" data-price="2500"><span>Creative or Style Change (Long)</span><span class="price">₹2,500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Creative or Style Change (Curly)" data-price="2500"><span>Creative or Style Change (Curly)</span><span class="price">₹2,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Shampoo & Conditioning (Blast Dry - Med)" data-price="750"><span>Shampoo & Conditioning (Med)</span><span class="price">₹750</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Shampoo & Conditioning (Blast Dry - Curly)" data-price="1000"><span>Shampoo & Conditioning (Curly)</span><span class="price">₹1,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Shampoo & Conditioning (Blast Dry - Med)" data-price="750"><span>Shampoo & Conditioning (Blast Dry - Med)</span><span class="price">₹750</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Shampoo & Conditioning (Blast Dry - Curly)" data-price="1000"><span>Shampoo & Conditioning (Blast Dry - Curly)</span><span class="price">₹1,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Blow Styling (Layer - Med)" data-price="1000"><span>Blow Styling (Layer - Med)</span><span class="price">₹1,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Blow Styling (Layer - Long)" data-price="1200"><span>Blow Styling (Layer - Long)</span><span class="price">₹1,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Blow Styling (Layer - Curly)" data-price="1300"><span>Blow Styling (Layer - Curly)</span><span class="price">₹1,300</span></label>
@@ -859,7 +861,7 @@
                         <div class="booking-service-group">
                             <h4>Facial</h4>
                             <label class="booking-service-item"><input type="checkbox" data-name="Rejuvenating Facial" data-price="2200"><span>Rejuvenating Facial</span><span class="price">₹2,200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Young & Radiance (Only Youngster)" data-price="2650"><span>Young & Radiance</span><span class="price">₹2,650</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Young & Radiance (Only Youngster)" data-price="2650"><span>Young & Radiance (Only Youngster)</span><span class="price">₹2,650</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Insta Glow (Basic)" data-price="2850"><span>Insta Glow (Basic)</span><span class="price">₹2,850</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Advance Fruit [ Vitamin-C ]" data-price="3000"><span>Advance Fruit [ Vitamin-C ]</span><span class="price">₹3,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Advance Sensitive Skin" data-price="3000"><span>Advance Sensitive Skin</span><span class="price">₹3,000</span></label>
@@ -872,7 +874,7 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Firming & Lifting" data-price="4250"><span>Skin Firming & Lifting</span><span class="price">₹4,250</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Lightening - Advance" data-price="4350"><span>Skin Lightening - Advance</span><span class="price">₹4,350</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Skin Polishing Gold" data-price="4500"><span>Skin Polishing Gold</span><span class="price">₹4,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Hydra Facial" data-price="4600"><span>Hydra Facial</span><span class="price">₹4,600</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Hydra Facial (Instant Glow & Hydration)" data-price="4600"><span>Hydra Facial (Instant Glow & Hydration)</span><span class="price">₹4,600</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Hydra Premium Facial" data-price="6000"><span>Hydra Premium Facial</span><span class="price">₹6,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Nano Hydra Advance" data-price="8000"><span>Nano Hydra Advance</span><span class="price">₹8,000</span></label>
                         </div>
@@ -889,21 +891,21 @@
                         </div>
                         <div class="booking-service-group">
                             <h4>Colour & Spa</h4>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (Half Inch) - Basic" data-price="2000"><span>Root Touch (Half Inch) - Basic</span><span class="price">₹2,000</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (Half Inch) - Organic" data-price="2200"><span>Root Touch (Half Inch) - Organic</span><span class="price">₹2,200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (1&quot; to 2&quot;) - Basic" data-price="2300"><span>Root Touch (1" to 2") - Basic</span><span class="price">₹2,300</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (1&quot; to 2&quot;) - Organic" data-price="2500"><span>Root Touch (1" to 2") - Organic</span><span class="price">₹2,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Global Full Hair Coloring - Basic" data-price="3700"><span>Global Coloring - Basic</span><span class="price">₹3,700</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Global Full Hair Coloring - Organic" data-price="4200"><span>Global Coloring - Organic</span><span class="price">₹4,200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Fashion Color (Highlight Global)" data-price="8000" data-range="₹8,000–₹12,000"><span>Fashion Color (Highlight)</span><span class="price">₹8,000–₹12,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (Half Inch) — Basic" data-price="2000"><span>Root Touch (Half Inch) — Basic</span><span class="price">₹2,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (Half Inch) — Organic" data-price="2200"><span>Root Touch (Half Inch) — Organic</span><span class="price">₹2,200</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (1&quot; to 2&quot;) — Basic" data-price="2300"><span>Root Touch (1" to 2") — Basic</span><span class="price">₹2,300</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Root Touch (1&quot; to 2&quot;) — Organic" data-price="2500"><span>Root Touch (1" to 2") — Organic</span><span class="price">₹2,500</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Global Full Hair Coloring — Basic" data-price="3700"><span>Global Full Hair Coloring — Basic</span><span class="price">₹3,700</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Global Full Hair Coloring — Organic" data-price="4200"><span>Global Full Hair Coloring — Organic</span><span class="price">₹4,200</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Fashion Color (Highlight Global)" data-price="8000" data-range="₹8,000–₹12,000"><span>Fashion Color (Highlight Global)</span><span class="price">₹8,000–₹12,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Streaks" data-price="500"><span>Streaks</span><span class="price">₹500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Premium Hair Spa" data-price="1900"><span>Premium Hair Spa</span><span class="price">₹1,900</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Anti Hair Fall Spa" data-price="2000"><span>Anti Hair Fall Spa</span><span class="price">₹2,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Anti Dandruff Spa" data-price="2000"><span>Anti Dandruff Spa</span><span class="price">₹2,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Spa for Coloured Hair" data-price="2200"><span>Spa for Coloured Hair</span><span class="price">₹2,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Fiber Strong Spa" data-price="2300"><span>Fiber Strong Spa</span><span class="price">₹2,300</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Spa for Straighten Hair (Protein)" data-price="2600"><span>Spa for Straighten Hair</span><span class="price">₹2,600</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Shea Butter Spa" data-price="3250"><span>Shea Butter Spa</span><span class="price">₹3,250</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Spa for Straighten Hair (Protein)" data-price="2600"><span>Spa for Straighten Hair (Protein)</span><span class="price">₹2,600</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Shea Butter (Dry/Frizzy & Damaged Hair)" data-price="3250"><span>Shea Butter (Dry/Frizzy & Damaged Hair)</span><span class="price">₹3,250</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Botoplex" data-price="4000"><span>Botoplex</span><span class="price">₹4,000</span></label>
                         </div>
                         <div class="booking-service-group">
@@ -911,7 +913,7 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Straightening (Fringe)" data-price="1500"><span>Straightening (Fringe)</span><span class="price">₹1,500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Straightening (Shoulder Length)" data-price="7000"><span>Straightening (Shoulder Length)</span><span class="price">₹7,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Straightening (Medium to Long)" data-price="9000" data-range="₹9,000+"><span>Straightening (Medium to Long)</span><span class="price">₹9,000+</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Botoliss" data-price="11000"><span>Botoliss</span><span class="price">₹11,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Botoliss (Smooth & Shine)" data-price="11000"><span>Botoliss (Smooth & Shine)</span><span class="price">₹11,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Ironing (Below Shoulder)" data-price="1200"><span>Ironing (Below Shoulder)</span><span class="price">₹1,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Ironing (Extra Long)" data-price="1500"><span>Ironing (Extra Long)</span><span class="price">₹1,500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Tongs (Below Shoulder)" data-price="1300"><span>Tongs (Below Shoulder)</span><span class="price">₹1,300</span></label>
@@ -930,14 +932,14 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Full Face Extra Growth" data-price="1200"><span>Full Face Extra Growth</span><span class="price">₹1,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Side Wax (Normal)" data-price="600"><span>Side Wax (Normal)</span><span class="price">₹600</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Side Wax (Brazilian)" data-price="800"><span>Side Wax (Brazilian)</span><span class="price">₹800</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Hand Wax (Normal)" data-price="550"><span>3/4 Hand Wax (Normal)</span><span class="price">₹550</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Hand Wax (Biowax)" data-price="700"><span>3/4 Hand Wax (Biowax)</span><span class="price">₹700</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Hand Wax (Normal)" data-price="550"><span>Three Fourth Hand Wax (Normal)</span><span class="price">₹550</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Hand Wax (Biowax)" data-price="700"><span>Three Fourth Hand Wax (Biowax)</span><span class="price">₹700</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Full Hand Wax (Normal)" data-price="700"><span>Full Hand Wax (Normal)</span><span class="price">₹700</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Full Hand Wax (Biowax)" data-price="850"><span>Full Hand Wax (Biowax)</span><span class="price">₹850</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Half Leg Wax (Normal)" data-price="750"><span>Half Leg Wax (Normal)</span><span class="price">₹750</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Half Leg Wax (Biowax)" data-price="900"><span>Half Leg Wax (Biowax)</span><span class="price">₹900</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Leg Wax (Normal)" data-price="850"><span>3/4 Leg Wax (Normal)</span><span class="price">₹850</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Leg Wax (Biowax)" data-price="1100"><span>3/4 Leg Wax (Biowax)</span><span class="price">₹1,100</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Leg Wax (Normal)" data-price="850"><span>Three Fourth Leg Wax (Normal)</span><span class="price">₹850</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Three Fourth Leg Wax (Biowax)" data-price="1100"><span>Three Fourth Leg Wax (Biowax)</span><span class="price">₹1,100</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Front Stomach (Normal)" data-price="850"><span>Front Stomach (Normal)</span><span class="price">₹850</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Front Stomach (Biowax)" data-price="1300"><span>Front Stomach (Biowax)</span><span class="price">₹1,300</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Back Body (Normal)" data-price="850"><span>Back Body (Normal)</span><span class="price">₹850</span></label>
@@ -968,8 +970,8 @@
                         <div class="booking-service-group">
                             <h4>Nails</h4>
                             <label class="booking-service-item"><input type="checkbox" data-name="French Tips" data-price="200"><span>French Tips</span><span class="price">₹200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Hand Gel Polish (Dry Manicure)" data-price="850"><span>Hand Gel Polish (Dry Mani)</span><span class="price">₹850</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Feet Gel Polish (Dry Pedicure)" data-price="850"><span>Feet Gel Polish (Dry Pedi)</span><span class="price">₹850</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Hand Gel Polish (Dry Manicure)" data-price="850"><span>Hand Gel Polish (Dry Manicure)</span><span class="price">₹850</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Feet Gel Polish (Dry Pedicure)" data-price="850"><span>Feet Gel Polish (Dry Pedicure)</span><span class="price">₹850</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Gel Removal (Both Hands)" data-price="500"><span>Gel Removal (Both Hands)</span><span class="price">₹500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Gel Removal (Extensions)" data-price="700"><span>Gel Removal (Extensions)</span><span class="price">₹700</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Gel Removal (Outside Pearl)" data-price="850"><span>Gel Removal (Outside Pearl)</span><span class="price">₹850</span></label>
@@ -977,13 +979,13 @@
                             <label class="booking-service-item"><input type="checkbox" data-name="Cat Eye + Design" data-price="1200" data-range="₹1,200–₹1,500"><span>Cat Eye + Design</span><span class="price">₹1,200–₹1,500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Soft Tips" data-price="2200"><span>Soft Tips</span><span class="price">₹2,200</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Soft Gel Extension" data-price="2200"><span>Soft Gel Extension</span><span class="price">₹2,200</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Acrylic Gel Nail Extension Fixing" data-price="3000"><span>Acrylic Gel Extension Fixing</span><span class="price">₹3,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Acrylic Gel Nail Extension Fixing" data-price="3000"><span>Acrylic Gel Nail Extension Fixing</span><span class="price">₹3,000</span></label>
                         </div>
                         <div class="booking-service-group">
                             <h4>Massage</h4>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Blended Oil Bliss (Wash & Blast Dry)" data-price="1500"><span>Blended Oil Bliss</span><span class="price">₹1,500</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Blended Oil Bliss (Neck, Shoulder, Back & Hand with Wash & Blast Dry)" data-price="1500"><span>Blended Oil Bliss (Neck, Shoulder, Back & Hand with Wash & Blast Dry)</span><span class="price">₹1,500</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Body Massage" data-price="2500"><span>Relaxing Body Massage</span><span class="price">₹2,500</span></label>
-                            <label class="booking-service-item"><input type="checkbox" data-name="Hot Stone Body Massage" data-price="3000"><span>Hot Stone Body Massage</span><span class="price">₹3,000</span></label>
+                            <label class="booking-service-item"><input type="checkbox" data-name="Hot Stone Body Massage (Body Massage Included)" data-price="3000"><span>Hot Stone Body Massage (Body Massage Included)</span><span class="price">₹3,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Body Polishing" data-price="3600"><span>Body Polishing</span><span class="price">₹3,600</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Foot & Leg Massage (30 min)" data-price="1000"><span>Relaxing Foot & Leg Massage (30 min)</span><span class="price">₹1,000</span></label>
                             <label class="booking-service-item"><input type="checkbox" data-name="Relaxing Neck & Back Massage (30 min)" data-price="1000"><span>Relaxing Neck & Back Massage (30 min)</span><span class="price">₹1,000</span></label>
@@ -1094,7 +1096,7 @@
                 <div class="brochure-viewer-container">
                     <button class="nav-arrow prev" id="brochure-prev-btn">&larr;</button>
                     <div class="brochure-page-wrap">
-                        <img id="brochure-current-page" src="assets/img/gents/gents_page_1.png" alt="Brochure Page">
+                        <img id="brochure-current-page" alt="Brochure Page">
                     </div>
                     <button class="nav-arrow next" id="brochure-next-btn">&rarr;</button>
                 </div>
@@ -1117,7 +1119,7 @@
             <button class="lightbox-arrow prev-arrow" id="lightbox-prev-btn" aria-label="Previous Image">&larr;</button>
             
             <div class="lightbox-image-wrap">
-                <img id="lightbox-current-image" src="" alt="Salon Space View">
+                <img id="lightbox-current-image" alt="Salon Space View">
                 <div class="lightbox-caption" id="lightbox-caption">Pearl Salon Space</div>
             </div>
             
@@ -1133,6 +1135,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=2"></script>
 </body>
 </html>

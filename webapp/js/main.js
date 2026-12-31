@@ -1,73 +1,127 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ===== CUSTOM CURSOR =====
-    const dot = document.getElementById('cursor-dot');
+    // The gold dot is a real CSS cursor (see --cursor in style.css), so it never lags.
+    // Only the decorative ring is animated here, and it sleeps when the mouse is still.
     const ring = document.getElementById('cursor-ring');
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    const interactiveSelector = 'a, button, .service-card, .grid-item, .swiper-slide, input, textarea, select, label.booking-service-item, .service-list li, .lightbox-thumbnail';
 
-    document.addEventListener('mousemove', e => {
-        mouseX = e.clientX; mouseY = e.clientY;
-        dot.style.left = mouseX - 3 + 'px';
-        dot.style.top = mouseY - 3 + 'px';
-    });
+    if (ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+        let lastFrame = 0, ringRunning = false, ringShown = false;
 
-    // Smooth follow for ring
-    function animateCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        ring.style.left = ringX - 18 + 'px';
-        ring.style.top = ringY - 18 + 'px';
-        requestAnimationFrame(animateCursor);
+        const moveRing = (now) => {
+            // Time-based easing: same feel on 60Hz and 144Hz, and catches up after a slow frame
+            const ease = 1 - Math.exp(-Math.max(now - lastFrame, 1) / 45);
+            lastFrame = now;
+            ringX += (mouseX - ringX) * ease;
+            ringY += (mouseY - ringY) * ease;
+            const settled = Math.abs(mouseX - ringX) < 0.1 && Math.abs(mouseY - ringY) < 0.1;
+            if (settled) { ringX = mouseX; ringY = mouseY; }
+            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+            ringRunning = !settled;
+            if (ringRunning) requestAnimationFrame(moveRing);
+        };
+
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            if (!ringShown) {
+                ringShown = true;
+                ringX = mouseX; ringY = mouseY;
+                ring.classList.add('shown');
+            }
+            if (!ringRunning) {
+                ringRunning = true;
+                lastFrame = performance.now();
+                requestAnimationFrame(moveRing);
+            }
+        }, { passive: true });
+
+        document.addEventListener('mouseover', e => {
+            ring.classList.toggle('hover', Boolean(e.target.closest(interactiveSelector)));
+        }, { passive: true });
+        document.documentElement.addEventListener('mouseleave', () => {
+            ring.classList.remove('shown');
+            ringShown = false;
+        });
     }
-    animateCursor();
-
-    // Hover grow on interactive elements (delegated for dynamic/hidden elements)
-    document.addEventListener('mouseover', e => {
-        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], input[type="text"], input[type="tel"], input[type="date"], textarea, select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close, .service-add-btn, .drawer-step-pill, .quick-date-btn, .edit-services-link, .chip-remove, .search-clear-btn');
-        if (target) {
-            ring.classList.add('hover');
-        }
-    });
-    document.addEventListener('mouseout', e => {
-        const target = e.target.closest('a, button, .service-card, .grid-item, .swiper-slide, input[type="checkbox"], input[type="text"], input[type="tel"], input[type="date"], textarea, select, label.booking-service-item, .gender-tab, .brochure-gender-btn, .nav-arrow, .lightbox-arrow, .lightbox-thumbnail, .lightbox-close, .service-add-btn, .drawer-step-pill, .quick-date-btn, .edit-services-link, .chip-remove, .search-clear-btn');
-        if (target) {
-            ring.classList.remove('hover');
-        }
-    });
 
     // ===== CINEMATIC INTRO =====
+    // Leaves as soon as the hero video can play, but never before the logo
+    // animation has finished and never later than INTRO_MAX on a slow connection
+    // (the video's poster image is shown until the video is ready).
+    const INTRO_MIN = 2600;
+    const INTRO_MAX = 5000;
     const overlay = document.getElementById('intro-overlay');
     const heroVideo = document.getElementById('hero-video-wrap');
+    const heroVideoEl = document.getElementById('hero-video');
     const heroContent = document.getElementById('hero-content');
     const scrollInd = document.getElementById('scroll-indicator');
     const mainNavbar = document.getElementById('main-navbar');
 
-    // Intro holds for ~4.5s, then transitions
-    setTimeout(() => overlay.classList.add('fade-out'), 4200);
-
-    setTimeout(() => {
-        heroContent.style.opacity = '1';
-        heroContent.style.transform = 'translateY(0)';
-    }, 4600);
-
-    setTimeout(() => { heroVideo.style.opacity = '1'; }, 5200);
-
-    setTimeout(() => {
-        mainNavbar.style.opacity = '1';
-        mainNavbar.style.pointerEvents = 'auto';
-        mainNavbar.style.transition = 'opacity 1s ease, background 0.5s ease, padding 0.5s ease';
-    }, 5800);
-
-    setTimeout(() => {
-        scrollInd.style.opacity = '1';
-        overlay.style.display = 'none';
-    }, 6400);
-
-    // ===== NAVBAR SCROLL =====
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 80);
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    const heroReady = new Promise(resolve => {
+        if (!heroVideoEl || heroVideoEl.readyState >= 3) return resolve();
+        heroVideoEl.addEventListener('canplay', resolve, { once: true });
     });
+
+    Promise.all([wait(INTRO_MIN), Promise.race([heroReady, wait(INTRO_MAX)])]).then(() => {
+        overlay.classList.add('fade-out');
+        document.body.classList.add('intro-done');
+        heroVideo.style.opacity = '1';
+
+        setTimeout(() => {
+            heroContent.style.opacity = '1';
+            heroContent.style.transform = 'translateY(0)';
+        }, 400);
+        setTimeout(() => {
+            mainNavbar.style.opacity = '1';
+            mainNavbar.style.pointerEvents = 'auto';
+            mainNavbar.style.transition = 'opacity 1s ease, background 0.5s ease, padding 0.5s ease';
+        }, 1000);
+        setTimeout(() => {
+            scrollInd.style.opacity = '1';
+            overlay.style.display = 'none';
+        }, 1600);
+    });
+
+    // ===== LOAD / PLAY MEDIA ONLY WHEN NEEDED =====
+    // Background images: fetched shortly before they scroll into view
+    const bgObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.style.backgroundImage = `url('${entry.target.dataset.bg}')`;
+            obs.unobserve(entry.target);
+        });
+    }, { rootMargin: '800px 0px' });
+    document.querySelectorAll('[data-bg]').forEach(el => bgObs.observe(el));
+
+    // Videos: paused while off screen
+    const videoObs = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) target.play().catch(() => {});
+            else target.pause();
+        });
+    });
+    document.querySelectorAll('#hero-video, .portfolio-video').forEach(v => videoObs.observe(v));
+
+    // ===== NAVBAR SCROLL + PARALLAX (at most once per frame) =====
+    const navbar = document.querySelector('.navbar');
+    const parallaxImgs = document.querySelectorAll('.parallax-img');
+    let scrollQueued = false;
+    window.addEventListener('scroll', () => {
+        if (scrollQueued) return;
+        scrollQueued = true;
+        requestAnimationFrame(() => {
+            scrollQueued = false;
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
+            parallaxImgs.forEach(img => {
+                const rect = img.parentElement.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+                img.style.transform = `translateY(${-(rect.top * 0.05)}px)`;
+            });
+        });
+    }, { passive: true });
 
     // ===== SCROLL ANIMATIONS =====
     const animEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in, .stagger-children');
@@ -80,17 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { threshold: 0.1 });
     animEls.forEach(el => scrollObs.observe(el));
-
-    // ===== PARALLAX (subtle) =====
-    const parallaxImgs = document.querySelectorAll('.parallax-img');
-    window.addEventListener('scroll', () => {
-        parallaxImgs.forEach(img => {
-            const rect = img.getBoundingClientRect();
-            const speed = 0.05;
-            const yPos = -(rect.top * speed);
-            img.style.transform = `translateY(${yPos}px)`;
-        });
-    });
 
     // ===== SERVICES TOGGLE =====
     const viewGrid = document.getElementById('view-services-btn');
@@ -131,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const gender = p.id === 'men-services' ? 'gents' : 'ladies';
         let pageNum = tab.dataset.brochurePage;
         if (!pageNum && tab.dataset.img) {
-            const match = tab.dataset.img.match(/(gents|ladies)_page_(\d+)\.png/);
+            const match = tab.dataset.img.match(/(gents|ladies)_page_(\d+)\.webp/);
             if (match) pageNum = match[2];
         }
         if (pageNum) {
@@ -194,17 +237,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== SWIPER =====
-    new Swiper('.portfolio-swiper', {
-        effect: 'coverflow',
-        grabCursor: false,
-        centeredSlides: true,
-        slidesPerView: 'auto',
-        coverflowEffect: { rotate: 12, stretch: 0, depth: 300, modifier: 1, slideShadows: true },
-        pagination: { el: '.swiper-pagination', clickable: true },
-        loop: true,
-        speed: 800,
-        autoplay: { delay: 3500, disableOnInteraction: false },
-    });
+    // Guarded: if the CDN script fails, booking and the rest of the page still work
+    const portfolioEl = document.querySelector('.portfolio-swiper');
+    if (window.Swiper && portfolioEl) {
+        const portfolioSwiper = new Swiper(portfolioEl, {
+            effect: 'coverflow',
+            grabCursor: false,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            coverflowEffect: { rotate: 12, stretch: 0, depth: 300, modifier: 1, slideShadows: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            loop: true,
+            speed: 800,
+            autoplay: { delay: 3500, disableOnInteraction: false },
+        });
+        portfolioSwiper.autoplay.stop();
+
+        // Fetch every slide just before the section is reached, so none appear blank
+        new IntersectionObserver((entries, obs) => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            portfolioEl.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+            obs.disconnect();
+        }, { rootMargin: '800px 0px' }).observe(portfolioEl);
+
+        // Only animate the slider while it is on screen
+        new IntersectionObserver(entries => {
+            if (entries[entries.length - 1].isIntersecting) portfolioSwiper.autoplay.start();
+            else portfolioSwiper.autoplay.stop();
+        }).observe(portfolioEl);
+    }
 
     // ===== BOOKING DRAWER CONTROLLER =====
     const bookingDrawer = document.getElementById('booking-drawer');
@@ -858,7 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (brochureImg) {
                 brochureImg.style.opacity = '0';
                 setTimeout(() => {
-                    brochureImg.src = `assets/img/${currentGender}/${currentGender}_page_${currentPage}.png`;
+                    brochureImg.src = `assets/img/${currentGender}/${currentGender}_page_${currentPage}.webp`;
                     brochureImg.style.opacity = '1';
                 }, 150);
             }
@@ -898,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (activeSubTab.dataset.brochurePage) {
                             currentPage = parseInt(activeSubTab.dataset.brochurePage, 10) || 1;
                         } else {
-                            const pageMatch = activeSubTab.dataset.img.match(/_page_(\d+)\.png/);
+                            const pageMatch = activeSubTab.dataset.img.match(/_page_(\d+)\.webp/);
                             currentPage = pageMatch ? parseInt(pageMatch[1], 10) : 1;
                         }
                     }
@@ -952,14 +1013,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== IMMERSIVE SPACE GALLERY LIGHTBOX ENGINE =====
     const spaceImages = [
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49.jpeg', caption: 'Luxurious Styling Stations & Premium Interiors' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.50.jpeg', caption: 'Warm Elegance & Bespoke Lighting Design' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.48%20(1).jpeg', caption: 'Chic Vanity Mirror & Cozy Lounge Styling' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49%20(1).jpeg', caption: 'Grand Open-Concept Salon Space & Atmosphere' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.48%20(2).jpeg', caption: 'Premium Hair Washing & Rejuvenation Area' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.50%20(1).jpeg', caption: 'Elegant Product Presentation & Shelving' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.49%20(2).jpeg', caption: 'Polished Grooming Stations & Custom Seating' },
-        { src: 'assets/our_space/WhatsApp%20Image%202026-05-23%20at%2015.05.51.jpeg', caption: 'Immersive Aesthetic Therapy & Treatment Rooms' }
+        { src: 'assets/our_space/space_1.webp', thumb: 'assets/our_space/space_1_small.webp', caption: 'Luxurious Styling Stations & Premium Interiors' },
+        { src: 'assets/our_space/space_2.webp', thumb: 'assets/our_space/space_2_small.webp', caption: 'Warm Elegance & Bespoke Lighting Design' },
+        { src: 'assets/our_space/space_3.webp', thumb: 'assets/our_space/space_3_small.webp', caption: 'Chic Vanity Mirror & Cozy Lounge Styling' },
+        { src: 'assets/our_space/space_4.webp', thumb: 'assets/our_space/space_4_small.webp', caption: 'Grand Open-Concept Salon Space & Atmosphere' },
+        { src: 'assets/our_space/space_5.webp', thumb: 'assets/our_space/space_5_small.webp', caption: 'Premium Hair Washing & Rejuvenation Area' },
+        { src: 'assets/our_space/space_6.webp', thumb: 'assets/our_space/space_6_small.webp', caption: 'Elegant Product Presentation & Shelving' },
+        { src: 'assets/our_space/space_7.webp', thumb: 'assets/our_space/space_7_small.webp', caption: 'Polished Grooming Stations & Custom Seating' },
+        { src: 'assets/our_space/space_8.webp', thumb: 'assets/our_space/space_8_small.webp', caption: 'Immersive Aesthetic Therapy & Treatment Rooms' }
     ];
 
     const lightbox = document.getElementById('gallery-lightbox');
@@ -979,19 +1040,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Initialize total count
         if (lightboxTotal) lightboxTotal.textContent = spaceImages.length;
 
-        // Generate thumbnails dynamically
-        if (lightboxThumbs) {
+        // Thumbnails are created the first time the lightbox opens
+        const buildThumbnails = () => {
+            if (!lightboxThumbs || lightboxThumbs.querySelector('.lightbox-thumbnail')) return;
             spaceImages.forEach((imgData, i) => {
                 const thumb = document.createElement('div');
                 thumb.className = 'lightbox-thumbnail';
                 thumb.dataset.index = i;
-                thumb.innerHTML = `<img src="${imgData.src}" alt="${imgData.caption}">`;
-                thumb.addEventListener('click', () => {
-                    setActiveSlide(i);
-                });
+                thumb.innerHTML = `<img src="${imgData.thumb}" alt="${imgData.caption}">`;
+                thumb.addEventListener('click', () => setActiveSlide(i));
                 lightboxThumbs.appendChild(thumb);
             });
-        }
+        };
 
         const setActiveSlide = (index) => {
             activeIdx = (index + spaceImages.length) % spaceImages.length;
@@ -1028,6 +1088,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const openLightbox = (index) => {
+            buildThumbnails();
             lightbox.classList.add('active');
             setActiveSlide(index);
         };
