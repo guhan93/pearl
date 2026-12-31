@@ -349,6 +349,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const goToStep = (step) => {
             currentStep = step;
             clearError();
+            const drawerBody = bookingDrawer.querySelector('.drawer-body');
+            if (drawerBody) drawerBody.scrollTop = 0;
 
             if (step === 1) {
                 if (panelServices) panelServices.classList.add('active');
@@ -605,6 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 pill.addEventListener('click', () => {
                     filtersContainer.querySelectorAll('.booking-filter-pill').forEach(p => p.classList.remove('active'));
                     pill.classList.add('active');
+                    activeList.scrollTop = 0;
 
                     groups.forEach((g, idx) => {
                         g.style.display = idx === index ? 'block' : 'none';
