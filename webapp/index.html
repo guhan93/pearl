@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="preload" as="image" href="assets/video/hero_poster.webp">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -1056,12 +1056,8 @@
                 <div class="selected-chips-wrap footer-chips" id="booking-selected-chips"></div>
                 <p class="booking-error" id="booking-error" role="alert" style="display:none;"></p>
                 <div class="booking-summary">
-                    <div class="summary-row">
-                        <span>Selected Services:</span>
-                        <span id="selected-count">0</span>
-                    </div>
                     <div class="summary-row total">
-                        <span id="booking-total-label">Estimated Total:</span>
+                        <span><span id="booking-total-label">Estimated Total:</span> <small class="summary-count">(<span id="selected-count">0</span> selected)</small></span>
                         <span id="booking-total-price">₹0</span>
                     </div>
                 </div>
@@ -1070,6 +1066,7 @@
                     <button type="button" class="cta-btn drawer-back-btn" id="booking-back-btn" style="display:none;">&larr; Back</button>
                     <button type="button" class="cta-btn gold-btn w-full" id="confirm-booking-btn" style="display:none;">Confirm via WhatsApp</button>
                 </div>
+                <p class="drawer-footnote">Your request is sent to us on WhatsApp to confirm.</p>
             </div>
         </div>
     </div>
@@ -1135,6 +1132,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 </html>
