@@ -1,51 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ===== CUSTOM CURSOR =====
-    // The gold dot is a real CSS cursor (see --cursor in style.css), so it never lags.
-    // Only the decorative ring is animated here, and it sleeps when the mouse is still.
-    const ring = document.getElementById('cursor-ring');
-    const interactiveSelector = 'a, button, .service-card, .grid-item, .swiper-slide, input, textarea, select, label.booking-service-item, .service-list li, .lightbox-thumbnail';
-
-    if (ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-        let lastFrame = 0, ringRunning = false, ringShown = false;
-
-        const moveRing = (now) => {
-            // Time-based easing: same feel on 60Hz and 144Hz, and catches up after a slow frame
-            const ease = 1 - Math.exp(-Math.max(now - lastFrame, 1) / 45);
-            lastFrame = now;
-            ringX += (mouseX - ringX) * ease;
-            ringY += (mouseY - ringY) * ease;
-            const settled = Math.abs(mouseX - ringX) < 0.1 && Math.abs(mouseY - ringY) < 0.1;
-            if (settled) { ringX = mouseX; ringY = mouseY; }
-            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-            ringRunning = !settled;
-            if (ringRunning) requestAnimationFrame(moveRing);
-        };
-
-        document.addEventListener('mousemove', e => {
-            mouseX = e.clientX; mouseY = e.clientY;
-            if (!ringShown) {
-                ringShown = true;
-                ringX = mouseX; ringY = mouseY;
-                ring.classList.add('shown');
-            }
-            if (!ringRunning) {
-                ringRunning = true;
-                lastFrame = performance.now();
-                requestAnimationFrame(moveRing);
-            }
-        }, { passive: true });
-
-        document.addEventListener('mouseover', e => {
-            ring.classList.toggle('hover', Boolean(e.target.closest(interactiveSelector)));
-        }, { passive: true });
-        document.documentElement.addEventListener('mouseleave', () => {
-            ring.classList.remove('shown');
-            ringShown = false;
-        });
-    }
-
     // ===== CINEMATIC INTRO =====
     // Leaves as soon as the hero video can play, but never before the logo
     // animation has finished and never later than INTRO_MAX on a slow connection
